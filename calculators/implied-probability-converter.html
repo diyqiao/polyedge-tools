@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Implied Probability, Odds &amp; No-Vig Converter — PolyEdge Tools</title>
+  <meta name="description" content="Convert Polymarket share prices to implied probability, decimal, American, and fractional odds. Strip sportsbook vig to measure true Maker and Taker expected value." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/calculators/implied-probability-converter.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Implied Probability, Odds &amp; No-Vig Converter — PolyEdge Tools" />
+  <meta property="og:description" content="Convert prediction market share prices to decimal, American, and fractional odds and compare against no-vig sportsbook lines." />
+  <meta property="og:url" content="https://diyqiao.github.io/polyedge-tools/calculators/implied-probability-converter.html" />
+  <meta property="og:image" content="https://diyqiao.github.io/polyedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/polyedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Implied Probability & No-Vig Converter",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you convert a Polymarket share price to decimal and American odds?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Decimal odds equal 1 divided by the share price (for example, $0.50 equals 2.00). For prices at or below $0.50, American odds equal +((1 / p) - 1) * 100; above $0.50, American odds equal -(p / (1 - p)) * 100." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why remove sportsbook vig before comparing against Polymarket?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sportsbook decimal odds sum to more than 100% implied probability because of the overround (vig). Normalizing each side by the total implied probability isolates the fair no-vig benchmark before subtracting Polymarket taker fees." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="arbitrage-calculator.html">Arbitrage</a>
+        <a href="kelly-sizer.html">Kelly Sizer</a>
+        <a href="tail-carry-scorer.html">Tail Carry</a>
+        <a href="../guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Odds Translation &amp; Cross-Book Edge</span>
+      <h1>Implied Probability, Odds &amp; No-Vig Converter</h1>
+      <p class="lead">Translate prediction market share prices into decimal, American, and fractional odds instantly, then strip sportsbook overround to compute fee-adjusted Polymarket Maker and Taker edge.</p>
+    </section>
+
+    <section class="card" aria-labelledby="converter-heading">
+      <h2 id="converter-heading">Live Odds Converter (Edit Any Field)</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="oc-price">Share Price ($0.01 - $0.99)</label>
+          <input id="oc-price" type="number" min="0.01" max="0.99" step="0.01" value="0.50" />
+        </div>
+        <div class="field">
+          <label for="oc-prob">Implied Probability (%)</label>
+          <input id="oc-prob" type="number" min="1" max="99" step="0.5" value="50.00" />
+        </div>
+        <div class="field">
+          <label for="oc-dec">Decimal Odds (&gt; 1.01)</label>
+          <input id="oc-dec" type="number" min="1.01" max="100" step="0.01" value="2.00" />
+        </div>
+        <div class="field">
+          <label for="oc-us">American Odds (e.g. +150, -200)</label>
+          <input id="oc-us" type="text" value="+100" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="metric-box">
+          <div class="metric-label">Fractional Odds</div>
+          <div class="metric-val" id="oc-frac">1/1</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Breakeven (Taker 0.01)</div>
+          <div class="metric-val warn" id="oc-be-1">50.25%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Breakeven (Taker 0.05)</div>
+          <div class="metric-val warn" id="oc-be-5">51.25%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card" aria-labelledby="novig-heading">
+      <h2 id="novig-heading">No-Vig Fair Probability vs Polymarket Edge</h2>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Enter sharp bookmaker decimal odds for a 2-way (leave Side C blank) or 3-way market to strip the vig and benchmark your Polymarket execution price.</p>
+      <div class="field-grid">
+        <div class="field">
+          <label for="nv-a">Bookmaker Decimal — Side A</label>
+          <input id="nv-a" type="number" min="1.01" step="0.01" value="1.91" />
+        </div>
+        <div class="field">
+          <label for="nv-b">Bookmaker Decimal — Side B</label>
+          <input id="nv-b" type="number" min="1.01" step="0.01" value="1.91" />
+        </div>
+        <div class="field">
+          <label for="nv-c">Side C Decimal (optional 3-way)</label>
+          <input id="nv-c" type="number" min="0" step="0.01" placeholder="Leave blank for 2-way" />
+        </div>
+        <div class="field">
+          <label for="nv-poly">Polymarket Side A Ask ($0.01 - $0.99)</label>
+          <input id="nv-poly" type="number" min="0.01" max="0.99" step="0.01" value="0.48" />
+        </div>
+        <div class="field" style="grid-column:1 / -1">
+          <label for="nv-theta">Polymarket Taker Coefficient (theta)</label>
+          <select id="nv-theta">
+            <option value="0.05" selected>0.05 — Sports / Elections / Finance / Short Crypto</option>
+            <option value="0.01">0.01 — General Politics / Macro</option>
+            <option value="0.00">0.00 — Fee-Free Market</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:16px">
+        <div class="metric-box">
+          <div class="metric-label">Bookmaker Vig</div>
+          <div class="metric-val warn" id="nv-vig">4.71%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">No-Vig Fair Side A</div>
+          <div class="metric-val" id="nv-fair-a">50.00%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Maker EV (0%)</div>
+          <div class="metric-val pos" id="nv-maker-ev">+4.17%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Taker EV</div>
+          <div class="metric-val pos" id="nv-taker-ev">+1.53%</div>
+        </div>
+      </div>
+      <div class="callout callout-ok" id="nv-verdict">Positive expected value after removing vig and modeled taker fees.</div>
+    </section>
+
+    <section class="section card">
+      <h2>Quick Reference Cheat Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Share Price</th>
+              <th class="num">Implied %</th>
+              <th class="num">Decimal</th>
+              <th class="num">American</th>
+              <th class="num">Taker Fee (0.05)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">$0.10</td><td class="num">10.0%</td><td class="num">10.00</td><td class="num">+900</td><td class="num">$0.0045</td></tr>
+            <tr><td class="num">$0.25</td><td class="num">25.0%</td><td class="num">4.00</td><td class="num">+300</td><td class="num">$0.0094</td></tr>
+            <tr><td class="num">$0.50</td><td class="num">50.0%</td><td class="num">2.00</td><td class="num">+100</td><td class="num">$0.0125</td></tr>
+            <tr><td class="num">$0.75</td><td class="num">75.0%</td><td class="num">1.33</td><td class="num">-300</td><td class="num">$0.0094</td></tr>
+            <tr><td class="num">$0.90</td><td class="num">90.0%</td><td class="num">1.11</td><td class="num">-900</td><td class="num">$0.0045</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:16px">
+        <a class="btn btn-primary" href="kelly-sizer.html">Size This Edge with Kelly</a>
+        <a class="btn" href="../guides/polymarket-vs-kalshi-fees.html">Compare Polymarket vs Kalshi Fees</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Implied Probability &amp; No-Vig Converter</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

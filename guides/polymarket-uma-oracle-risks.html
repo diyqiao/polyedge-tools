@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UMA Oracle Risks &amp; Calibration Bias Guide — PolyEdge Tools</title>
+  <meta name="description" content="Six UMA optimistic oracle dispute traps plus a 7,009-market unbiased calibration audit separating volume-sorted collider bias from real sports favorite overpricing." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/guides/polymarket-uma-oracle-risks.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="UMA Oracle Risks &amp; Calibration Bias Guide — PolyEdge Tools" />
+  <meta property="og:description" content="Avoid ambiguous UMA settlements and ex-post volume sorting bias when evaluating 80c–99c prediction market bond trades." />
+  <meta property="og:url" content="https://diyqiao.github.io/polyedge-tools/guides/polymarket-uma-oracle-risks.html" />
+  <meta property="og:image" content="https://diyqiao.github.io/polyedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/polyedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "UMA Oracle Risks & Prediction Market Calibration Bias",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "author": { "@type": "Organization", "name": "PolyEdge Tools" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does sorting closed prediction markets by volume distort calibration?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Surprising upsets trigger heavy late trading volume. Selecting the highest-volume resolved markets ex post over-samples blowups (collider bias), inflating apparent favorite calibration gaps by roughly +4 to +16 percentage points." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are high-probability prediction markets mispriced equally across categories?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Across 7,009 resolved $1,000+ markets in December 2026 sampled chronologically, macro and politics contracts at 95c–99c resolved at 97.76% versus 97.43% implied (+0.32%), whereas sports and esports favorites at 80c–99c lagged implied odds by -6.16% to -8.14% at 24h pre-expiry." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../calculators/polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="../calculators/arbitrage-calculator.html">Arbitrage</a>
+        <a href="../calculators/kelly-sizer.html">Kelly Sizer</a>
+        <a href="../calculators/tail-carry-scorer.html">Tail Carry</a>
+        <a href="polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Settlement &amp; Research Methodology</span>
+      <h1>UMA Oracle Dispute Risks &amp; Calibration Bias</h1>
+      <p class="lead">High-probability contracts carry two separate risks: ambiguous UMA optimistic oracle resolutions at the rulebook layer, and ex-post sampling bias at the backtesting layer. Separate both before sizing capital.</p>
+    </section>
+
+    <article class="card">
+      <h2>6 UMA Oracle Ambiguity Traps to Reject Immediately</h2>
+      <ol style="padding-left:20px;line-height:1.7;font-size:14px;color:var(--text)">
+        <li><strong>Missing or dead <code class="inline-code">resolutionSource</code> URL</strong>: If metadata lacks an active official registry link, disputes fall back to ad-hoc social screenshots and competing articles.</li>
+        <li><strong>Subjective discretion clauses</strong>: Phrases such as "sole discretion", "consensus of credible sources", or "best judgment" invite costly dispute rounds that lock collateral for days or reverse 97c bonds to 0c.</li>
+        <li><strong>Undefined timezone, cutoff, or rounding</strong>: Missing UTC timestamps, daylight-saving boundaries, or decimal rounding rules break binary outcomes near threshold values.</li>
+        <li><strong>Media vs. official registry conflict</strong>: Breaking news wires frequently revise figures later; contracts should explicitly specify whether preliminary or revised official releases control.</li>
+        <li><strong>Early-resolution or cancellation clauses</strong>: Unexpected postponement, walkover, or 50/50 split rules destroy annualized bond carry assumptions on near-expiry trades.</li>
+        <li><strong>Thin exit bid depth</strong>: Even a clean rulebook hurts if adverse news drops bids from 96c to 40c with no liquidity to cut exposure before final settlement.</li>
+      </ol>
+
+      <h2 style="margin-top:24px">Backtest Trap: Ex-Post Volume Sorting (Collider Bias)</h2>
+      <p style="font-size:14px;color:var(--text-muted)">A common research error queries <code class="inline-code">GET /markets?closed=true&amp;order=volumeNum</code> to pull liquid historical markets. Because dramatic upsets and disputed reversals attract heavy trading volume, sorting by final volume over-samples favorite losses. Replacing volume sorting with stepped chronological <code class="inline-code">closedTime</code> windows across December 2–28, 2026 (<code class="inline-code">$1,000+</code> volume floor, <code class="inline-code">7,009</code> markets with hourly Data API v2 history, <code class="inline-code">0</code> winner-mapping mismatches) cut the apparent 24h non-micro calibration gap by <strong>+4.24 to +11.88 percentage points</strong> in high-probability bins (and up to <strong>+15.76 points</strong> at 6h pre-expiry).</p>
+
+      <h2 style="margin-top:24px">Unbiased 24h Calibration Table (Dec 2026, Non-Micro)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Favorite Price Bin (24h Pre-Expiry)</th>
+              <th class="num">Unbiased n</th>
+              <th class="num">Implied Prob</th>
+              <th class="num">Realized Win</th>
+              <th class="num">Unbiased Gap</th>
+              <th class="num">Vol-Sorted Gap</th>
+              <th class="num">Bias Shift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">[0.50, 0.60)</td><td class="num">1,629</td><td class="num">54.09%</td><td class="num">54.27%</td><td class="num">+0.18%</td><td class="num">-0.62%</td><td class="num">+0.80%</td></tr>
+            <tr><td class="num">[0.70, 0.80)</td><td class="num">1,004</td><td class="num">74.71%</td><td class="num">71.02%</td><td class="num">-3.69%</td><td class="num">-7.89%</td><td class="num">+4.20%</td></tr>
+            <tr><td class="num">[0.80, 0.85)</td><td class="num">395</td><td class="num">82.31%</td><td class="num">76.96%</td><td class="num">-5.35%</td><td class="num">-13.88%</td><td class="num">+8.53%</td></tr>
+            <tr><td class="num">[0.85, 0.90)</td><td class="num">410</td><td class="num">87.44%</td><td class="num">83.90%</td><td class="num">-3.54%</td><td class="num">-15.42%</td><td class="num">+11.88%</td></tr>
+            <tr><td class="num">[0.90, 0.95)</td><td class="num">519</td><td class="num">92.35%</td><td class="num">88.25%</td><td class="num">-4.11%</td><td class="num">-5.58%</td><td class="num">+1.47%</td></tr>
+            <tr><td class="num">[0.95, 0.99]</td><td class="num">766</td><td class="num">97.35%</td><td class="num">96.48%</td><td class="num">-0.88%</td><td class="num">-5.12%</td><td class="num">+4.24%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:24px">Category Split: Macro/Politics vs. Sports/Esports (24h)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category (Unbiased 24h)</th>
+              <th class="num">[0.85, 0.90) Gap</th>
+              <th class="num">[0.90, 0.95) Gap</th>
+              <th class="num">[0.95, 0.99] Gap</th>
+              <th class="num">[0.95, 0.99] n</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Macro, Politics &amp; Other (n=2,734)</td><td class="num">+0.97%</td><td class="num">-2.41%</td><td class="num">+0.32%</td><td class="num">624</td></tr>
+            <tr><td>Sports &amp; Esports (n=3,009)</td><td class="num">-8.14%</td><td class="num">-6.46%</td><td class="num">-6.16%</td><td class="num">142</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn"><strong>Research caveat before fading sports favorites:</strong> Historical hourly price series lack bid-ask spread and orderbook depth, and derivative lines (for example multiple point spreads on the same match) move together. Validate live executable ask prices, fee rates, and single-event correlation caps in forward paper trading before risking capital.</div>
+
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-primary" href="../calculators/tail-carry-scorer.html">Score a Trade's UMA Risk</a>
+        <a class="btn" href="polymarket-vs-kalshi-fees.html">Compare Exchange Fees</a>
+        <a class="btn" href="polymarket-api-arb-guide.html">Read API Pitfalls Guide</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — UMA Oracle Risks &amp; Calibration Guide</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

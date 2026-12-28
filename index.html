@@ -148,6 +148,12 @@
           <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Stress-test 0.90–0.99 bond trades against a 6-point UMA oracle ambiguity checklist to separate clean yield from reversal traps.</p>
           <a class="btn" href="calculators/tail-carry-scorer.html">Launch Tail-Carry Scorer</a>
         </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 style="margin-top:8px">Implied Probability &amp; No-Vig Converter</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Sync share prices with decimal, American, and fractional odds, then strip sportsbook vig to benchmark Polymarket Maker vs Taker EV.</p>
+          <a class="btn" href="calculators/implied-probability-converter.html">Launch Odds Converter</a>
+        </article>
       </div>
     </section>
 
@@ -155,9 +161,13 @@
       <h2>Developer Research &amp; Pro Starter Pack</h2>
       <div class="grid-2">
         <div>
-          <h3>API &amp; Microstructure Field Guide</h3>
-          <p style="font-size:14px;color:var(--text-muted)">Covers the Gamma <code class="inline-code">/events</code> pagination cap (<code class="inline-code">limit &lt;= 50</code>), CLOB worst-to-best orderbook sorting trap, and migration from retired CLOB <code class="inline-code">/prices-history</code> (HTTP 410) to Data API v2.</p>
-          <a class="btn" href="guides/polymarket-api-arb-guide.html">Read the Guide</a>
+          <h3>Field Guides &amp; Fee Benchmarks</h3>
+          <p style="font-size:14px;color:var(--text-muted)">Production engineering notes covering Gamma <code class="inline-code">limit &lt;= 50</code> caps, CLOB sorting traps, Polymarket vs Kalshi fee curves, and UMA oracle calibration pitfalls.</p>
+          <div class="btn-row">
+            <a class="btn" href="guides/polymarket-api-arb-guide.html">API Guide</a>
+            <a class="btn" href="guides/polymarket-vs-kalshi-fees.html">Polymarket vs Kalshi</a>
+            <a class="btn" href="guides/polymarket-uma-oracle-risks.html">UMA &amp; Calibration</a>
+          </div>
         </div>
         <div>
           <h3>Pro Research Toolkit ($29 One-Time)</h3>

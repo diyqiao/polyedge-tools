@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polymarket vs Kalshi Fees (2026 Comparison Guide) — PolyEdge Tools</title>
+  <meta name="description" content="Side-by-side comparison of Polymarket Maker 0% and parabolic taker fees versus Kalshi's indicative contract fee curve across 5c to 95c odds, settlement rails, and execution math." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/guides/polymarket-vs-kalshi-fees.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Polymarket vs Kalshi Fees (2026 Comparison Guide) — PolyEdge Tools" />
+  <meta property="og:description" content="Compare Polymarket parabolic fees vs Kalshi contract fees across 5c–95c price tiers, maker rebates, and Polygon USDC vs USD fiat settlement." />
+  <meta property="og:url" content="https://diyqiao.github.io/polyedge-tools/guides/polymarket-vs-kalshi-fees.html" />
+  <meta property="og:image" content="https://diyqiao.github.io/polyedge-tools/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://diyqiao.github.io/polyedge-tools/assets/og-card.png" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Polymarket vs Kalshi Fees: Parabolic Math & Execution Comparison",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "author": { "@type": "Organization", "name": "PolyEdge Tools" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which exchange has lower fees at 50c odds: Polymarket or Kalshi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Maker limit orders on Polymarket pay 0%. For takers at 50c per 100 contracts, Polymarket charges $0.25 (theta=0.01) or $1.25 (theta=0.05), compared with $1.75 under Kalshi's indicative 0.07 general taker schedule." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do both prediction markets use p * (1 - p) fee curves?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A parabolic p * (1 - p) curve charges the highest fee on uncertain 50/50 toss-ups and tapers sharply toward 0c and 100c, preventing fees from wiping out returns on high-probability bond contracts." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../calculators/polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="../calculators/arbitrage-calculator.html">Arbitrage</a>
+        <a href="../calculators/kelly-sizer.html">Kelly Sizer</a>
+        <a href="../calculators/tail-carry-scorer.html">Tail Carry</a>
+        <a href="polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Exchange Microstructure</span>
+      <h1>Polymarket vs Kalshi Fees &amp; Settlement Comparison</h1>
+      <p class="lead">Both leading prediction exchanges price taker fees as a parabola peaking at 50c, but fee coefficients, maker treatment, and settlement rails materially change cross-venue arbitrage and high-frequency profitability.</p>
+    </section>
+
+    <article class="card">
+      <h2>Fee Formula Breakdown</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Polymarket (CLOB)</h3>
+          <p style="font-size:14px;color:var(--text-muted)">Maker resting limit orders incur <strong>0%</strong> fee. Fee-enabled markets charge takers <code class="inline-code">theta * p * (1 - p)</code> per share, where typical <code class="inline-code">theta</code> is <code class="inline-code">0.01</code> (general) or <code class="inline-code">0.05</code> (sports, elections, finance, short-term crypto). Always query live <code class="inline-code">/fee-rate?token_id=...</code> before trading.</p>
+        </div>
+        <div>
+          <h3>Kalshi (CFTC-Regulated DCM)</h3>
+          <p style="font-size:14px;color:var(--text-muted)">General indicative taker schedule uses <code class="inline-code">ceil(0.07 * C * p * (1 - p))</code> rounded up to the nearest cent per order (where <code class="inline-code">C</code> is contracts). Specific contract series, maker resting orders, and promotional tiers carry different schedules — always confirm on the official exchange fee table.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:24px">Taker Fee Per 100 Contracts ($100 Face Value)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Share Price</th>
+              <th class="num">Polymarket Maker</th>
+              <th class="num">Polymarket (0.01)</th>
+              <th class="num">Polymarket (0.05)</th>
+              <th class="num">Kalshi (0.07, est.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">$0.05</td><td class="num">$0.00</td><td class="num">$0.05</td><td class="num">$0.24</td><td class="num">$0.34</td></tr>
+            <tr><td class="num">$0.15</td><td class="num">$0.00</td><td class="num">$0.13</td><td class="num">$0.64</td><td class="num">$0.90</td></tr>
+            <tr><td class="num">$0.25</td><td class="num">$0.00</td><td class="num">$0.19</td><td class="num">$0.94</td><td class="num">$1.32</td></tr>
+            <tr><td class="num">$0.50</td><td class="num">$0.00</td><td class="num">$0.25</td><td class="num">$1.25</td><td class="num">$1.75</td></tr>
+            <tr><td class="num">$0.75</td><td class="num">$0.00</td><td class="num">$0.19</td><td class="num">$0.94</td><td class="num">$1.32</td></tr>
+            <tr><td class="num">$0.85</td><td class="num">$0.00</td><td class="num">$0.13</td><td class="num">$0.64</td><td class="num">$0.90</td></tr>
+            <tr><td class="num">$0.95</td><td class="num">$0.00</td><td class="num">$0.05</td><td class="num">$0.24</td><td class="num">$0.34</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">Kalshi figures reflect the indicative 0.07 parabolic formula rounded up to $0.01 on a single 100-contract order. Actual fees vary by market series, maker tier, and contract exemptions. Check live schedules prior to cross-venue execution.</div>
+
+      <h2 style="margin-top:24px">Operational &amp; Settlement Differences</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Polymarket</th>
+              <th>Kalshi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Settlement Rail</td><td>Polygon USDC (on-chain ERC-1155)</td><td>USD Fiat (ACH / Wire / Debit)</td></tr>
+            <tr><td>Resolution Oracle</td><td>UMA Optimistic Oracle (community dispute)</td><td>Internal exchange rulebook + CFTC oversight</td></tr>
+            <tr><td>Cross-Venue Arb Trap</td><td colspan="2">Identical headlines can carry different cutoff timestamps, timezones, or data registries. Always diff full resolution text before pairing YES on one venue with NO on the other.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-primary" href="../calculators/polymarket-fee-calculator.html">Model Exact Fee Curve</a>
+        <a class="btn" href="../calculators/arbitrage-calculator.html">Open Arbitrage Calculator</a>
+        <a class="btn" href="polymarket-uma-oracle-risks.html">Read UMA Oracle Risk Guide</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Polymarket vs Kalshi Fees</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

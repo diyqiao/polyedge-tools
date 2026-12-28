@@ -382,6 +382,129 @@
     }
   }
 
+  // Implied Probability, Odds & No-Vig Converter
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) {
+      var t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function toAmerican(p) {
+    if (p <= 0.5) {
+      return "+" + Math.round(((1 / p) - 1) * 100);
+    }
+    return "-" + Math.round((p / (1 - p)) * 100);
+  }
+
+  function parseAmerican(txt) {
+    var s = String(txt || "").trim().replace(/\s+/g, "");
+    var v = parseFloat(s);
+    if (!Number.isFinite(v) || Math.abs(v) < 100) return NaN;
+    if (v > 0) return 100 / (v + 100);
+    var absV = Math.abs(v);
+    return absV / (absV + 100);
+  }
+
+  function toFractional(p) {
+    var numRaw = Math.round((1 - p) * 100);
+    var denRaw = Math.round(p * 100);
+    if (denRaw <= 0 || numRaw <= 0) return "—";
+    var g = gcd(numRaw, denRaw);
+    return (numRaw / g) + "/" + (denRaw / g);
+  }
+
+  function initOddsConverter() {
+    var priceEl = document.getElementById("oc-price");
+    if (!priceEl) return;
+    var probEl = document.getElementById("oc-prob");
+    var decEl = document.getElementById("oc-dec");
+    var usEl = document.getElementById("oc-us");
+    var syncing = false;
+
+    function renderFromProb(p, source) {
+      if (syncing) return;
+      syncing = true;
+      p = Math.max(0.01, Math.min(0.99, p));
+      if (source !== "price") priceEl.value = p.toFixed(2);
+      if (source !== "prob") probEl.value = (p * 100).toFixed(2);
+      if (source !== "dec") decEl.value = (1 / p).toFixed(2);
+      if (source !== "us") usEl.value = toAmerican(p);
+      setText("oc-frac", toFractional(p));
+      setText("oc-be-1", fmtPct(Math.min(0.9999, p + 0.01 * p * (1 - p)) * 100, 2));
+      setText("oc-be-5", fmtPct(Math.min(0.9999, p + 0.05 * p * (1 - p)) * 100, 2));
+      syncing = false;
+    }
+
+    priceEl.addEventListener("input", function () {
+      var v = parseFloat(priceEl.value);
+      if (Number.isFinite(v)) renderFromProb(v, "price");
+    });
+    probEl.addEventListener("input", function () {
+      var v = parseFloat(probEl.value);
+      if (Number.isFinite(v)) renderFromProb(v / 100, "prob");
+    });
+    decEl.addEventListener("input", function () {
+      var v = parseFloat(decEl.value);
+      if (Number.isFinite(v) && v > 1.01) renderFromProb(1 / v, "dec");
+    });
+    usEl.addEventListener("input", function () {
+      var p = parseAmerican(usEl.value);
+      if (Number.isFinite(p)) renderFromProb(p, "us");
+    });
+    renderFromProb(0.50, "init");
+
+    function updateNoVig() {
+      var a = Math.max(1.01, num("nv-a", 1.91));
+      var b = Math.max(1.01, num("nv-b", 1.91));
+      var cRaw = document.getElementById("nv-c") ? document.getElementById("nv-c").value.trim() : "";
+      var c = cRaw ? parseFloat(cRaw) : 0;
+      var impA = 1 / a;
+      var impB = 1 / b;
+      var impC = (Number.isFinite(c) && c > 1.01) ? (1 / c) : 0;
+      var totalImp = impA + impB + impC;
+      var vig = (totalImp - 1) * 100;
+      var fairA = impA / totalImp;
+      var ask = Math.max(0.01, Math.min(0.99, num("nv-poly", 0.48)));
+      var theta = Math.max(0, Math.min(0.10, num("nv-theta", 0.05)));
+      var takerCost = Math.min(0.999, ask + theta * ask * (1 - ask));
+      var makerEv = ((fairA - ask) / ask) * 100;
+      var takerEv = ((fairA - takerCost) / takerCost) * 100;
+
+      setText("nv-vig", fmtPct(vig, 2));
+      setText("nv-fair-a", fmtPct(fairA * 100, 2));
+      setText("nv-maker-ev", (makerEv >= 0 ? "+" : "") + fmtPct(makerEv, 2), "metric-val " + (makerEv >= 0 ? "pos" : "neg"));
+      setText("nv-taker-ev", (takerEv >= 0 ? "+" : "") + fmtPct(takerEv, 2), "metric-val " + (takerEv >= 0 ? "pos" : "neg"));
+
+      var box = document.getElementById("nv-verdict");
+      if (box) {
+        if (takerEv > 0.5) {
+          box.className = "callout callout-ok";
+          box.textContent = "Positive expected value even as a Taker after stripping sportsbook vig and modeled fees.";
+        } else if (makerEv > 0.5) {
+          box.className = "callout callout-warn";
+          box.textContent = "Maker-only edge: Taker fees erase the edge, so rest a 0% limit order instead of crossing the spread.";
+        } else {
+          box.className = "callout callout-risk";
+          box.textContent = "Negative edge against no-vig benchmark. Wait for a better ask or skip.";
+        }
+      }
+    }
+
+    ["nv-a", "nv-b", "nv-c", "nv-poly", "nv-theta"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateNoVig);
+        el.addEventListener("change", updateNoVig);
+      }
+    });
+    updateNoVig();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initQuickCalc();
@@ -389,6 +512,7 @@
     initArbCalc();
     initKellyCalc();
     initTailCalc();
+    initOddsConverter();
     initMonetization();
   });
 })();
