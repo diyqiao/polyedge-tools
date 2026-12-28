@@ -48,7 +48,13 @@
   }
 
   function fmtUsd(v) {
-    return "$" + v.toFixed(2);
+    return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2);
+  }
+
+  function fmtSignedUsd(v, digits) {
+    var d = digits === undefined ? 2 : digits;
+    var sign = v > 0 ? "+" : (v < 0 ? "-" : "");
+    return sign + "$" + Math.abs(v).toFixed(d);
   }
 
   function fmtPct(v, digits) {
@@ -180,7 +186,7 @@
       setText("arb-sum-ask", fmtUsd(sumAsk));
       setText("arb-sum-fee", fmtUsd(sumFee));
       setText("arb-total-cost", fmtUsd(totalCost));
-      setText("arb-net-edge", (netEdge >= 0 ? "+" : "") + fmtUsd(netEdge), "metric-val " + (netEdge > 0 ? "pos" : "neg"));
+      setText("arb-net-edge", fmtSignedUsd(netEdge, 2), "metric-val " + (netEdge > 0 ? "pos" : "neg"));
       setText("arb-apy", (apy >= 0 ? "+" : "") + fmtPct(apy, 1), "metric-val " + (apy > 0 ? "pos" : "neg"));
       setText("arb-max-size", fmtUsd(minDepth));
 
@@ -249,7 +255,7 @@
       var evShare = pTrue - effCost;
 
       setText("k-eff-cost", "$" + effCost.toFixed(4));
-      setText("k-ev", (evShare >= 0 ? "+" : "") + "$" + evShare.toFixed(4), "metric-val " + (evShare > 0 ? "pos" : "neg"));
+      setText("k-ev", fmtSignedUsd(evShare, 4), "metric-val " + (evShare > 0 ? "pos" : "neg"));
       setText("k-full", fmtPct(fullKelly * 100, 2) + " (" + fmtUsd(bankroll * fullKelly) + ")");
       setText("k-half", fmtPct(halfK * 100, 2) + " (" + fmtUsd(bankroll * halfK) + ")");
       setText("k-quarter", fmtPct(qtrK * 100, 2) + " (" + fmtUsd(bankroll * qtrK) + ")");
