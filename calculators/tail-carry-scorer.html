@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tail-Carry Yield &amp; UMA Ambiguity Scorer — PolyEdge Tools</title>
+  <meta name="description" content="Stress-test 0.90–0.99 high-probability prediction market bond trades with fee-adjusted APY and a 6-point UMA oracle ambiguity risk checklist." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/calculators/tail-carry-scorer.html" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="arbitrage-calculator.html">Arbitrage</a>
+        <a href="kelly-sizer.html">Kelly Sizer</a>
+        <a class="active" href="tail-carry-scorer.html">Tail Carry</a>
+        <a href="../guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Tail-End Bond Filter</span>
+      <h1>Tail-Carry Yield &amp; UMA Ambiguity Scorer</h1>
+      <p class="lead">Near-expiry 92–98c outcomes look like free yield until a vague resolution source triggers a UMA dispute reversal. Price the yield honestly against ambiguity flags.</p>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="t-price">VWAP Ask Price (0.50 - 0.998)</label>
+          <input id="t-price" type="number" min="0.50" max="0.998" step="0.005" value="0.96" />
+        </div>
+        <div class="field">
+          <label for="t-days">Days Remaining Until End Date</label>
+          <input id="t-days" type="number" min="0.25" step="0.5" value="7" />
+        </div>
+        <div class="field" style="grid-column:1 / -1">
+          <label for="t-theta">Execution Fee Coefficient (theta)</label>
+          <select id="t-theta">
+            <option value="0.00">0.00 — Maker Limit (0%)</option>
+            <option value="0.01" selected>0.01 — General Taker</option>
+            <option value="0.05">0.05 — High-Fee Taker</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">6-Point UMA Oracle Ambiguity Checklist (check any risk present)</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" class="uma-flag" /><span>Empty or broken primary <code class="inline-code">resolutionSource</code> URL in market metadata.</span></label></li>
+        <li><label><input type="checkbox" class="uma-flag" /><span>Rules contain subjective clauses ("sole discretion", "consensus of", "best judgment").</span></label></li>
+        <li><label><input type="checkbox" class="uma-flag" /><span>Undefined timezone, cutoff timestamp, or rounding threshold for final metric.</span></label></li>
+        <li><label><input type="checkbox" class="uma-flag" /><span>Secondary media reporting can contradict an official registry release.</span></label></li>
+        <li><label><input type="checkbox" class="uma-flag" /><span>Early-resolution / cancellation clause can void or reset payout unexpectedly.</span></label></li>
+        <li><label><input type="checkbox" class="uma-flag" /><span>Low exit bid depth (cannot liquidate cleanly if tail news breaks before expiry).</span></label></li>
+      </ul>
+
+      <div class="grid-4" style="margin-top:16px">
+        <div class="metric-box">
+          <div class="metric-label">Modeled Fee</div>
+          <div class="metric-val warn" id="t-fee">$0.0004</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Raw Nominal APY</div>
+          <div class="metric-val pos" id="t-raw-apy">0.0%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Haircut Reversal %</div>
+          <div class="metric-val warn" id="t-rev-haircut">0.50%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Risk-Adj EV / Trade</div>
+          <div class="metric-val pos" id="t-adj-ev">+0.00%</div>
+        </div>
+      </div>
+      <div class="metric-box" style="margin-top:12px">
+        <div class="metric-label">Risk-Adjusted Annualized APY</div>
+        <div class="metric-val pos" id="t-adj-apy">+0.0%</div>
+      </div>
+      <div class="callout callout-ok" id="t-verdict">PASS (Checklist): Zero ambiguity flags selected.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Tail-Carry Scorer</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

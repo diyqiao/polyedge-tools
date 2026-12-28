@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PolyEdge Tools — Prediction Market Calculators &amp; Fee Models</title>
+  <meta name="description" content="Free quantitative calculators for prediction markets: Polymarket parabolic fee curve, Binary &amp; NegRisk arbitrage parity, Kelly position sizer, and UMA tail-carry risk scoring." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PolyEdge Tools — Prediction Market Calculators" />
+  <meta property="og:description" content="Quant tools for Maker vs Taker fee curves, NegRisk arbitrage, Kelly sizing, and UMA resolution risk." />
+  <meta property="og:url" content="https://diyqiao.github.io/polyedge-tools/" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "PolyEdge Tools",
+        "url": "https://diyqiao.github.io/polyedge-tools/",
+        "description": "Quantitative calculators, fee-curve modeling, and API guides for prediction markets."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "PolyEdge Quick Edge Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are Polymarket taker fees calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Maker resting limit orders incur 0% fee. Taker fees follow a parabolic curve: theta * p * (1 - p) per share, peaking at p = 0.50." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can NegRisk arbitrage look fake?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Augmented NegRisk events allow unlisted or 'Other' outcomes to be added later, breaking the guarantee that listed YES outcomes sum to $1.00 redemption." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="calculators/polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="calculators/arbitrage-calculator.html">Arbitrage</a>
+        <a href="calculators/kelly-sizer.html">Kelly Sizer</a>
+        <a href="calculators/tail-carry-scorer.html">Tail Carry</a>
+        <a href="guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a href="pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Independent Prediction Market Quant Suite</span>
+      <h1>Model Fees, Parity Arbitrage &amp; Tail Risk Before You Trade</h1>
+      <p class="lead">Browser-side calculators built around live CLOB orderbook mechanics, parabolic taker fee math, NegRisk redemption rules, and UMA resolution ambiguity checks. Zero sign-ups, zero tracking cookies, instant outputs.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="calculators/arbitrage-calculator.html">Open Arbitrage Calculator</a>
+        <a class="btn" href="calculators/polymarket-fee-calculator.html">Fee Curve Tool</a>
+        <a class="btn" href="pro-toolkit.html">Explore Pro Toolkit</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="quick-calc-heading">
+      <h2 id="quick-calc-heading">Quick Edge &amp; Fee Estimator (Maker 0% vs Taker Curve)</h2>
+      <div class="grid-2" style="align-items:start">
+        <div class="field-grid">
+          <div class="field">
+            <label for="q-price">Market Ask Price (0.01 - 0.99)</label>
+            <input id="q-price" type="number" min="0.01" max="0.99" step="0.01" value="0.92" />
+          </div>
+          <div class="field">
+            <label for="q-est">Your True Probability (0.01 - 0.999)</label>
+            <input id="q-est" type="number" min="0.01" max="0.999" step="0.005" value="0.96" />
+          </div>
+          <div class="field" style="grid-column:1 / -1">
+            <label for="q-theta">Taker Fee Coefficient (theta)</label>
+            <select id="q-theta">
+              <option value="0.05" selected>0.05 — Sports / Elections / Finance / Short Crypto</option>
+              <option value="0.01">0.01 — General Politics / Macro / Weather</option>
+              <option value="0.00">0.00 — Fee-Free / Geopolitics</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="metric-box">
+            <div class="metric-label">Taker Fee</div>
+            <div class="metric-val warn" id="q-taker-fee">$0.00 / share</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Maker EV (0%)</div>
+            <div class="metric-val pos" id="q-maker-ev">0.00%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Taker EV</div>
+            <div class="metric-val pos" id="q-taker-ev">0.00%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Core Quantitative Calculators</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 style="margin-top:8px">Polymarket Fee Curve Calculator</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Visualize <code class="inline-code">theta * p * (1 - p)</code> across probabilities, compare Maker 0% vs Taker drag, and compute your exact breakeven win rate.</p>
+          <a class="btn" href="calculators/polymarket-fee-calculator.html">Launch Fee Calculator</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 style="margin-top:8px">Binary &amp; NegRisk Arbitrage Calculator</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Add or remove legs, inspect weakest-link orderbook depth, toggle taker fees, and flag incomplete augmented NegRisk events.</p>
+          <a class="btn" href="calculators/arbitrage-calculator.html">Launch Arbitrage Tool</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 style="margin-top:8px">Fractional Kelly Position Sizer</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Compute Full, Half, and Quarter Kelly allocations after slippage bps and taker fees, with a hard 10% single-event survival cap.</p>
+          <a class="btn" href="calculators/kelly-sizer.html">Launch Kelly Sizer</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Free</span>
+          <h3 style="margin-top:8px">Tail-Carry Yield &amp; UMA Risk Scorer</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">Stress-test 0.90–0.99 bond trades against a 6-point UMA oracle ambiguity checklist to separate clean yield from reversal traps.</p>
+          <a class="btn" href="calculators/tail-carry-scorer.html">Launch Tail-Carry Scorer</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Developer Research &amp; Pro Starter Pack</h2>
+      <div class="grid-2">
+        <div>
+          <h3>API &amp; Microstructure Field Guide</h3>
+          <p style="font-size:14px;color:var(--text-muted)">Covers the Gamma <code class="inline-code">/events</code> pagination cap (<code class="inline-code">limit &lt;= 50</code>), CLOB worst-to-best orderbook sorting trap, and migration from retired CLOB <code class="inline-code">/prices-history</code> (HTTP 410) to Data API v2.</p>
+          <a class="btn" href="guides/polymarket-api-arb-guide.html">Read the Guide</a>
+        </div>
+        <div>
+          <h3>Pro Research Toolkit ($29 One-Time)</h3>
+          <p style="font-size:14px;color:var(--text-muted)">Read-only Python scanner templates, SQLite paper-ledger schema, VWAP depth-walk code, and chronological Train/OOS backtest notebooks. Checkout rails currently pending activation.</p>
+          <a class="btn btn-primary" href="pro-toolkit.html">View Toolkit &amp; Checkout Status</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Recommended Infrastructure &amp; Partners</h2>
+      <div class="grid-3" id="affiliate-grid"></div>
+    </section>
+
+    <section class="section card">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>How are Polymarket taker fees calculated?</summary>
+        <p>Maker resting limit orders incur 0% fee. Taker market-crossing orders pay a parabolic curve fee: <code class="inline-code">fee = theta * p * (1 - p)</code> per share, peaking near 50c odds and tapering sharply near 0.05 and 0.95.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why can NegRisk arbitrage look fake?</summary>
+        <p>Augmented NegRisk events allow unlisted or "Other" outcomes to be added after trading starts. Unless the event guarantees an exhaustive mutually exclusive set, buying all listed YES shares does not lock a $1.00 payout.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is any calculator output financial advice?</summary>
+        <p>No. PolyEdge Tools provides deterministic math models and API documentation strictly for research and risk education. All trades remain subject to slippage, liquidity, and oracle settlement rules.</p>
+      </details>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <h3 id="modal-title">Pending Activation</h3>
+      <p id="modal-body" style="font-size:14px;color:var(--text-muted)"></p>
+      <div class="btn-row" style="margin-top:16px">
+        <button type="button" class="btn btn-primary" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Independent Prediction Market Quant Calculators</span>
+      <span>Research &amp; education only. Client-side computation; no wallets connected.</span>
+    </div>
+  </footer>
+  <script src="assets/monetization.config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

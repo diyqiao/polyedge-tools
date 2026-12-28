@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polymarket API &amp; Arbitrage Engineering Guide — PolyEdge Tools</title>
+  <meta name="description" content="Practical engineering guide covering Gamma /events limit<=50 caps, CLOB worst-to-best orderbook sorting traps, Data API v2 /v2/prices-history migration, fee curves, and NegRisk pitfalls." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/guides/polymarket-api-arb-guide.html" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Polymarket API & Arbitrage Engineering Guide",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": { "@type": "Organization", "name": "PolyEdge Tools" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../calculators/polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="../calculators/arbitrage-calculator.html">Arbitrage</a>
+        <a href="../calculators/kelly-sizer.html">Kelly Sizer</a>
+        <a href="../calculators/tail-carry-scorer.html">Tail Carry</a>
+        <a class="active" href="polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Engineering Notes</span>
+      <h1>Prediction Market API &amp; Orderbook Pitfalls</h1>
+      <p class="lead">Four silent bugs break naive Polymarket scanners and backtesters: reversed CLOB book sorting, Gamma pagination HTTP 406 caps, retired v1 price-history endpoints, and incomplete NegRisk baskets.</p>
+    </section>
+
+    <article class="card">
+      <h2>1. CLOB Orderbooks Are Sorted Worst-First</h2>
+      <p>Both <code class="inline-code">GET /book</code> and <code class="inline-code">POST /books</code> on <code class="inline-code">clob.polymarket.com</code> return <code class="inline-code">bids</code> starting from <code class="inline-code">0.001</code> and <code class="inline-code">asks</code> starting from <code class="inline-code">0.999</code>. Always normalize both sides before reading index <code class="inline-code">[0]</code>:</p>
+      <pre><code>bids = sorted([(float(x["price"]), float(x["size"])) for x in raw["bids"]], key=lambda t: t[0], reverse=True)
+asks = sorted([(float(x["price"]), float(x["size"])) for x in raw["asks"]], key=lambda t: t[0])
+best_bid, best_ask = bids[0][0], asks[0][0]</code></pre>
+      <p>Reading unsorted <code class="inline-code">[0]</code> yields phantom spreads near 0.998 and breaks VWAP slippage walks.</p>
+
+      <h2 style="margin-top:24px">2. Gamma /events Limit Cap (HTTP 406)</h2>
+      <p>When querying <code class="inline-code">https://gamma-api.polymarket.com/events</code> with <code class="inline-code">order=volume24hr&amp;ascending=false</code>, requesting <code class="inline-code">limit=100</code> triggers <code class="inline-code">HTTP 406 Not Acceptable</code>. Keep <code class="inline-code">limit &lt;= 50</code> and paginate with <code class="inline-code">offset</code>. Note that <code class="inline-code">/markets</code> continues to accept <code class="inline-code">limit=100</code>.</p>
+
+      <h2 style="margin-top:24px">3. Migrating Price History to Data API v2</h2>
+      <p>The legacy <code class="inline-code">https://clob.polymarket.com/prices-history</code> endpoint is permanently retired (<code class="inline-code">HTTP 410 Gone</code>). Migrate historical pulls and backtesters to Data API v2:</p>
+      <pre><code>GET https://data-api.polymarket.com/v2/prices-history?token_id=&lt;TOKEN_ID&gt;&amp;interval=max&amp;bucket_seconds=3600</code></pre>
+      <p>Response rows live inside <code class="inline-code">payload["data"]</code> using <code class="inline-code">timestamp</code> (Unix seconds) and <code class="inline-code">price</code> (raw float) instead of the legacy <code class="inline-code">history[].t / p</code> format.</p>
+
+      <h2 style="margin-top:24px">4. Parabolic Fee Curve &amp; NegRisk Guardrails</h2>
+      <p>Maker resting limit orders incur <strong>0%</strong> fee. Taker fills pay <code class="inline-code">theta * p * (1 - p)</code> per share, queried via <code class="inline-code">GET /fee-rate?token_id=&lt;TOKEN_ID&gt;</code>. For multi-outcome NegRisk trees, never trust a basket sum under $1.00 if <code class="inline-code">negRiskAugmented</code> or open placeholder legs exist — unlisted outcomes break redemption parity.</p>
+
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-primary" href="../calculators/arbitrage-calculator.html">Try Arbitrage Calculator</a>
+        <a class="btn" href="../calculators/polymarket-fee-calculator.html">Try Fee Curve Tool</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Engineering Guide</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

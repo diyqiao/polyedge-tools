@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polymarket Fee Curve Calculator — Maker 0% vs Taker Math</title>
+  <meta name="description" content="Interactive Polymarket parabolic taker fee calculator: theta * p * (1 - p) per share, effective percentage fee, breakeven win rate, and curve chart." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/calculators/polymarket-fee-calculator.html" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "At what price are prediction market taker fees highest?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Taker fees follow theta * p * (1 - p), so the absolute fee per share peaks at p = 0.50 (50 cents), where p*(1-p) equals 0.25." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a class="active" href="polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="arbitrage-calculator.html">Arbitrage</a>
+        <a href="kelly-sizer.html">Kelly Sizer</a>
+        <a href="tail-carry-scorer.html">Tail Carry</a>
+        <a href="../guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Fee Model</span>
+      <h1>Polymarket Parabolic Fee Curve Calculator</h1>
+      <p class="lead">Compare resting Maker orders (0% fee) against Taker fills billed at <code class="inline-code">shares * theta * p * (1 - p)</code>. Check exact breakeven win probability before crossing the spread.</p>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="fee-price">Fill Price p (0.01 - 0.99)</label>
+          <input id="fee-price" type="number" min="0.01" max="0.99" step="0.01" value="0.50" />
+        </div>
+        <div class="field">
+          <label for="fee-shares">Order Size (Shares)</label>
+          <input id="fee-shares" type="number" min="1" step="50" value="1000" />
+        </div>
+        <div class="field" style="grid-column:1 / -1">
+          <label for="fee-theta">Market Fee Coefficient (theta)</label>
+          <select id="fee-theta">
+            <option value="0.05" selected>0.05 — Sports, Elections, Finance, Short-Term Crypto</option>
+            <option value="0.01">0.01 — General Politics, Macro, Weather</option>
+            <option value="0.00">0.00 — Fee-Exempt / Geopolitics</option>
+            <option value="0.10">0.10 — Conservative Stress-Test Cap</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:16px">
+        <div class="metric-box">
+          <div class="metric-label">Fee / Share (Taker)</div>
+          <div class="metric-val warn" id="fee-per-share">$0.0125</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Total Taker Fee</div>
+          <div class="metric-val warn" id="fee-total-taker">$12.50</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Taker Breakeven</div>
+          <div class="metric-val" id="fee-breakeven">51.25%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Effective Cost %</div>
+          <div class="metric-val" id="fee-eff-rate">2.500%</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">Absolute Taker Fee Curve (cents / share vs price)</h3>
+      <div class="bar-chart" id="fee-curve-chart" aria-label="Fee curve bar chart"></div>
+    </section>
+
+    <section class="section card">
+      <h2>Quick Comparison Table (theta = 0.05)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Share Price</th>
+              <th class="num">Maker Fee</th>
+              <th class="num">Taker Fee / Share</th>
+              <th class="num">Effective Rate</th>
+              <th class="num">Breakeven Prob</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">0.10</td><td class="num">$0.0000</td><td class="num">$0.0045</td><td class="num">4.50%</td><td class="num">10.45%</td></tr>
+            <tr><td class="num">0.25</td><td class="num">$0.0000</td><td class="num">$0.0094</td><td class="num">3.75%</td><td class="num">25.94%</td></tr>
+            <tr><td class="num">0.50</td><td class="num">$0.0000</td><td class="num">$0.0125</td><td class="num">2.50%</td><td class="num">51.25%</td></tr>
+            <tr><td class="num">0.85</td><td class="num">$0.0000</td><td class="num">$0.0064</td><td class="num">0.75%</td><td class="num">85.64%</td></tr>
+            <tr><td class="num">0.95</td><td class="num">$0.0000</td><td class="num">$0.0024</td><td class="num">0.25%</td><td class="num">95.24%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">Notice the asymmetry: effective fee % is highest on low-probability lottery tickets (4.5% at p=0.10), while dollar fee per share peaks at p=0.50.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Fee Curve Calculator</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

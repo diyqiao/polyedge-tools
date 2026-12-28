@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fractional Kelly Position Sizer — PolyEdge Tools</title>
+  <meta name="description" content="Quarter, Half, and Full Kelly bankroll sizer for prediction market binary shares after slippage bps, taker fees, and a 10% single-event survival cap." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/calculators/kelly-sizer.html" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="arbitrage-calculator.html">Arbitrage</a>
+        <a class="active" href="kelly-sizer.html">Kelly Sizer</a>
+        <a href="tail-carry-scorer.html">Tail Carry</a>
+        <a href="../guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Bankroll Discipline</span>
+      <h1>Fractional Kelly Position Sizer</h1>
+      <p class="lead">Full Kelly maximizes theoretical log growth only when probabilities are perfectly calibrated. Apply slippage and fee haircuts, then enforce Quarter Kelly with a hard 10% single-event cap.</p>
+    </section>
+
+    <section class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="k-bankroll">Total Bankroll ($ USD)</label>
+          <input id="k-bankroll" type="number" min="10" step="100" value="2000" />
+        </div>
+        <div class="field">
+          <label for="k-price">Entry Ask Price (0.01 - 0.99)</label>
+          <input id="k-price" type="number" min="0.01" max="0.99" step="0.01" value="0.90" />
+        </div>
+        <div class="field">
+          <label for="k-prob">Estimated True Probability</label>
+          <input id="k-prob" type="number" min="0.01" max="0.999" step="0.005" value="0.95" />
+        </div>
+        <div class="field">
+          <label for="k-slip">Expected Slippage Haircut (bps)</label>
+          <input id="k-slip" type="number" min="0" max="500" step="5" value="15" />
+        </div>
+        <div class="field" style="grid-column:1 / -1">
+          <label for="k-theta">Fee Coefficient (theta)</label>
+          <select id="k-theta">
+            <option value="0.00">0.00 — Maker Limit (0%)</option>
+            <option value="0.01" selected>0.01 — General Taker</option>
+            <option value="0.05">0.05 — High-Fee Taker (Sports / Short Crypto)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="metric-box">
+          <div class="metric-label">Effective Cost / Share</div>
+          <div class="metric-val" id="k-eff-cost">$0.90</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Expected Value / Share</div>
+          <div class="metric-val pos" id="k-ev">+$0.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Recommended (Capped Q-Kelly)</div>
+          <div class="metric-val pos" id="k-capped">0.00% ($0.00)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Full Kelly (High Variance)</div>
+          <div class="metric-val" id="k-full">0.00%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Half Kelly</div>
+          <div class="metric-val" id="k-half">0.00%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Raw Quarter Kelly</div>
+          <div class="metric-val" id="k-quarter">0.00%</div>
+        </div>
+      </div>
+      <div class="callout callout-warn">A single misjudged 0.95 tail position wipes out roughly 19 winning trades. Capping exposure at 10% per event preserves compounding capacity during oracle surprises.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Kelly Position Sizer</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

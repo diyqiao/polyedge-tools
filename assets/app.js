@@ -1,0 +1,388 @@
+(function () {
+  "use strict";
+
+  function applyTheme(theme) {
+    var root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    var btns = document.querySelectorAll("[data-theme-toggle]");
+    btns.forEach(function (btn) {
+      btn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      btn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    });
+  }
+
+  function initTheme() {
+    var saved = "";
+    try {
+      saved = localStorage.getItem("polyedge-theme") || "";
+    } catch (e) {}
+    var initial = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(initial);
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("polyedge-theme", next);
+        } catch (e) {}
+        applyTheme(next);
+      });
+    });
+  }
+
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    if (!el) return fallback;
+    var v = parseFloat(el.value);
+    return Number.isFinite(v) ? v : fallback;
+  }
+
+  function setText(id, text, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    if (cls !== undefined) {
+      el.className = cls;
+    }
+  }
+
+  function fmtUsd(v) {
+    return "$" + v.toFixed(2);
+  }
+
+  function fmtPct(v, digits) {
+    var d = digits === undefined ? 2 : digits;
+    return v.toFixed(d) + "%";
+  }
+
+  // Homepage quick edge & fee estimator
+  function initQuickCalc() {
+    var pEl = document.getElementById("q-price");
+    if (!pEl) return;
+    function update() {
+      var p = Math.max(0.01, Math.min(0.99, num("q-price", 0.92)));
+      var theta = Math.max(0, Math.min(0.10, num("q-theta", 0.05)));
+      var est = Math.max(0.01, Math.min(0.999, num("q-est", 0.96)));
+      var takerFee = theta * p * (1 - p);
+      var costTaker = p + takerFee;
+      var makerEv = (est - p) / p * 100;
+      var takerEv = (est - costTaker) / costTaker * 100;
+      setText("q-taker-fee", fmtUsd(takerFee) + " / share");
+      setText("q-maker-ev", fmtPct(makerEv, 2), "metric-val " + (makerEv >= 0 ? "pos" : "neg"));
+      setText("q-taker-ev", fmtPct(takerEv, 2), "metric-val " + (takerEv >= 0 ? "pos" : "neg"));
+    }
+    ["q-price", "q-theta", "q-est"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", update);
+    });
+    update();
+  }
+
+  // Dedicated Fee Curve Calculator
+  function initFeeCalc() {
+    var pEl = document.getElementById("fee-price");
+    if (!pEl) return;
+    function update() {
+      var p = Math.max(0.01, Math.min(0.99, num("fee-price", 0.50)));
+      var shares = Math.max(1, num("fee-shares", 1000));
+      var theta = Math.max(0, Math.min(0.10, num("fee-theta", 0.05)));
+      var feePerShare = theta * p * (1 - p);
+      var totalTakerFee = feePerShare * shares;
+      var breakevenTaker = Math.min(0.9999, p + feePerShare);
+      var effRate = p > 0 ? (feePerShare / p) * 100 : 0;
+
+      setText("fee-per-share", "$" + feePerShare.toFixed(4));
+      setText("fee-total-taker", fmtUsd(totalTakerFee));
+      setText("fee-breakeven", (breakevenTaker * 100).toFixed(2) + "%");
+      setText("fee-eff-rate", fmtPct(effRate, 3));
+
+      var chart = document.getElementById("fee-curve-chart");
+      if (chart) {
+        var pts = [0.05, 0.15, 0.25, 0.35, 0.50, 0.65, 0.75, 0.85, 0.95];
+        var maxF = Math.max(0.0001, theta * 0.25);
+        chart.innerHTML = pts.map(function (px) {
+          var f = theta * px * (1 - px);
+          var pctH = Math.max(3, Math.round((f / maxF) * 90));
+          return '<div class="bar-col"><span>' + (f * 100).toFixed(2) + 'c</span><div class="bar-fill" style="height:' + pctH + 'px"></div><span>' + px.toFixed(2) + '</span></div>';
+        }).join("");
+      }
+    }
+    ["fee-price", "fee-shares", "fee-theta"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", update);
+    });
+    update();
+  }
+
+  // Binary & NegRisk Arbitrage Calculator
+  function initArbCalc() {
+    var container = document.getElementById("arb-rows");
+    if (!container) return;
+    var addBtn = document.getElementById("arb-add-leg");
+    var presetBin = document.getElementById("arb-preset-binary");
+    var presetNeg = document.getElementById("arb-preset-negrisk");
+
+    function rowHtml(label, ask, depth) {
+      return (
+        '<div class="arb-row">' +
+        '<input type="text" class="arb-lbl" value="' + label + '" aria-label="Outcome label" />' +
+        '<input type="number" class="arb-ask" min="0.001" max="0.999" step="0.001" value="' + ask + '" aria-label="Best ask price" />' +
+        '<input type="number" class="arb-depth" min="0" step="10" value="' + depth + '" aria-label="Available USD depth" />' +
+        '<button type="button" class="btn arb-del" aria-label="Remove leg">Remove</button>' +
+        '</div>'
+      );
+    }
+
+    function bindRowEvents() {
+      container.querySelectorAll("input").forEach(function (inp) {
+        inp.addEventListener("input", recalc);
+      });
+      container.querySelectorAll(".arb-del").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (container.children.length > 2) {
+            btn.parentElement.remove();
+            recalc();
+          }
+        });
+      });
+    }
+
+    function loadRows(rows) {
+      container.innerHTML = rows.map(function (r) { return rowHtml(r[0], r[1], r[2]); }).join("");
+      bindRowEvents();
+      recalc();
+    }
+
+    function recalc() {
+      var feeMode = document.getElementById("arb-fee-mode").value;
+      var theta = feeMode === "taker_5" ? 0.05 : feeMode === "taker_1" ? 0.01 : 0.0;
+      var days = Math.max(0.25, num("arb-days", 14));
+      var incomplete = document.getElementById("arb-incomplete").checked;
+      var sumAsk = 0;
+      var sumFee = 0;
+      var minDepth = Infinity;
+
+      container.querySelectorAll(".arb-row").forEach(function (row) {
+        var ask = parseFloat(row.querySelector(".arb-ask").value) || 0;
+        var depth = parseFloat(row.querySelector(".arb-depth").value) || 0;
+        sumAsk += ask;
+        sumFee += theta * ask * (1 - ask);
+        if (depth < minDepth) minDepth = depth;
+      });
+      if (!Number.isFinite(minDepth)) minDepth = 0;
+
+      var totalCost = sumAsk + sumFee;
+      var netEdge = 1.0 - totalCost;
+      var roi = totalCost > 0 ? (netEdge / totalCost) * 100 : 0;
+      var apy = roi * (365 / days);
+
+      setText("arb-sum-ask", fmtUsd(sumAsk));
+      setText("arb-sum-fee", fmtUsd(sumFee));
+      setText("arb-total-cost", fmtUsd(totalCost));
+      setText("arb-net-edge", (netEdge >= 0 ? "+" : "") + fmtUsd(netEdge), "metric-val " + (netEdge > 0 ? "pos" : "neg"));
+      setText("arb-apy", (apy >= 0 ? "+" : "") + fmtPct(apy, 1), "metric-val " + (apy > 0 ? "pos" : "neg"));
+      setText("arb-max-size", fmtUsd(minDepth));
+
+      var banner = document.getElementById("arb-status");
+      if (banner) {
+        if (incomplete) {
+          banner.className = "callout callout-risk";
+          banner.textContent = "BLOCKED: Incomplete or augmented NegRisk event. Unlisted 'Other' outcomes break full-set redemption parity.";
+        } else if (netEdge > 0.005) {
+          banner.className = "callout callout-ok";
+          banner.textContent = "Positive theoretical edge after modeled fees. Verify simultaneous fill depth across all legs before execution.";
+        } else if (netEdge > 0) {
+          banner.className = "callout callout-warn";
+          banner.textContent = "Thin edge (<0.5%). Slippage or partial leg fills can turn this negative.";
+        } else {
+          banner.className = "callout callout-risk";
+          banner.textContent = "No bundle arbitrage at current asks and fee mode (total cost >= $1.00).";
+        }
+      }
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener("click", function () {
+        var idx = container.children.length + 1;
+        container.insertAdjacentHTML("beforeend", rowHtml("Outcome " + idx, "0.10", "500"));
+        bindRowEvents();
+        recalc();
+      });
+    }
+    if (presetBin) {
+      presetBin.addEventListener("click", function () {
+        document.getElementById("arb-incomplete").checked = false;
+        loadRows([["YES", "0.48", "1200"], ["NO", "0.50", "950"]]);
+      });
+    }
+    if (presetNeg) {
+      presetNeg.addEventListener("click", function () {
+        document.getElementById("arb-incomplete").checked = false;
+        loadRows([["Candidate A", "0.41", "800"], ["Candidate B", "0.33", "600"], ["Candidate C", "0.24", "450"]]);
+      });
+    }
+    ["arb-fee-mode", "arb-days", "arb-incomplete"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", recalc);
+      if (el) el.addEventListener("change", recalc);
+    });
+    loadRows([["YES", "0.48", "1200"], ["NO", "0.50", "950"]]);
+  }
+
+  // Kelly Position Sizer
+  function initKellyCalc() {
+    var bEl = document.getElementById("k-bankroll");
+    if (!bEl) return;
+    function update() {
+      var bankroll = Math.max(10, num("k-bankroll", 2000));
+      var price = Math.max(0.01, Math.min(0.99, num("k-price", 0.90)));
+      var pTrue = Math.max(0.01, Math.min(0.999, num("k-prob", 0.95)));
+      var theta = Math.max(0, Math.min(0.10, num("k-theta", 0.01)));
+      var slipBps = Math.max(0, Math.min(500, num("k-slip", 15)));
+      var effCost = Math.min(0.999, price * (1 + slipBps / 10000) + theta * price * (1 - price));
+      var b = (1 - effCost) / effCost;
+      var fullKelly = b > 0 ? Math.max(0, (pTrue * b - (1 - pTrue)) / b) : 0;
+      var halfK = fullKelly * 0.5;
+      var qtrK = fullKelly * 0.25;
+      var cappedPct = Math.min(qtrK, 0.10);
+      var evShare = pTrue - effCost;
+
+      setText("k-eff-cost", "$" + effCost.toFixed(4));
+      setText("k-ev", (evShare >= 0 ? "+" : "") + "$" + evShare.toFixed(4), "metric-val " + (evShare > 0 ? "pos" : "neg"));
+      setText("k-full", fmtPct(fullKelly * 100, 2) + " (" + fmtUsd(bankroll * fullKelly) + ")");
+      setText("k-half", fmtPct(halfK * 100, 2) + " (" + fmtUsd(bankroll * halfK) + ")");
+      setText("k-quarter", fmtPct(qtrK * 100, 2) + " (" + fmtUsd(bankroll * qtrK) + ")");
+      setText("k-capped", fmtPct(cappedPct * 100, 2) + " (" + fmtUsd(bankroll * cappedPct) + ")", "metric-val pos");
+    }
+    ["k-bankroll", "k-price", "k-prob", "k-theta", "k-slip"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", update);
+    });
+    update();
+  }
+
+  // Tail-Carry Yield & UMA Ambiguity Scorer
+  function initTailCalc() {
+    var pEl = document.getElementById("t-price");
+    if (!pEl) return;
+    function update() {
+      var ask = Math.max(0.50, Math.min(0.998, num("t-price", 0.96)));
+      var days = Math.max(0.25, num("t-days", 7));
+      var theta = Math.max(0, Math.min(0.10, num("t-theta", 0.01)));
+      var fee = theta * ask * (1 - ask);
+      var cost = Math.min(0.999, ask + fee);
+      var riskCount = 0;
+      document.querySelectorAll(".uma-flag").forEach(function (cb) {
+        if (cb.checked) riskCount += 1;
+      });
+      // Conservative reversal haircut per flagged UMA risk item
+      var revProb = 0.005 + riskCount * 0.018;
+      var rawYield = (1 - cost) / cost;
+      var rawApy = rawYield * (365 / days) * 100;
+      var riskAdjEv = ((1 - revProb) * 1.0 - cost) / cost;
+      var adjApy = riskAdjEv * (365 / days) * 100;
+
+      setText("t-fee", "$" + fee.toFixed(4));
+      setText("t-raw-apy", fmtPct(rawApy, 1), "metric-val pos");
+      setText("t-rev-haircut", fmtPct(revProb * 100, 2), "metric-val " + (riskCount >= 2 ? "neg" : "warn"));
+      setText("t-adj-ev", (riskAdjEv >= 0 ? "+" : "") + fmtPct(riskAdjEv * 100, 2) + " / trade", "metric-val " + (riskAdjEv > 0 ? "pos" : "neg"));
+      setText("t-adj-apy", (adjApy >= 0 ? "+" : "") + fmtPct(adjApy, 1), "metric-val " + (adjApy > 0 ? "pos" : "neg"));
+
+      var box = document.getElementById("t-verdict");
+      if (box) {
+        if (riskCount >= 3 || riskAdjEv <= 0) {
+          box.className = "callout callout-risk";
+          box.textContent = "REJECT: Too many oracle ambiguity flags or negative risk-adjusted EV. Skip high-probability bond trade.";
+        } else if (riskCount >= 1) {
+          box.className = "callout callout-warn";
+          box.textContent = "WARN: Minor ambiguity detected (" + riskCount + " flag(s)). Read the exact primary resolution source before sizing.";
+        } else {
+          box.className = "callout callout-ok";
+          box.textContent = "PASS (Checklist): Zero ambiguity flags selected. Verify orderbook exit liquidity before entering.";
+        }
+      }
+    }
+    ["t-price", "t-days", "t-theta"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", update);
+    });
+    document.querySelectorAll(".uma-flag").forEach(function (cb) {
+      cb.addEventListener("change", update);
+    });
+    update();
+  }
+
+  // Honest monetization modal wiring
+  function initMonetization() {
+    var cfg = window.POLYEDGE_MONETIZATION;
+    if (!cfg) return;
+
+    var modal = document.getElementById("checkout-modal");
+    var mTitle = document.getElementById("modal-title");
+    var mBody = document.getElementById("modal-body");
+    var mClose = document.getElementById("modal-close");
+
+    function showPending(title, note) {
+      if (!modal) return;
+      mTitle.textContent = title + " — Pending Activation";
+      mBody.textContent = note + " No payment has been charged and no fake order was created.";
+      modal.classList.add("open");
+    }
+
+    if (mClose && modal) {
+      mClose.addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (ev) {
+        if (ev.target === modal) modal.classList.remove("open");
+      });
+    }
+
+    document.querySelectorAll("[data-checkout]").forEach(function (btn) {
+      var key = btn.getAttribute("data-checkout");
+      var item = cfg.checkouts && cfg.checkouts[key];
+      if (!item) return;
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        if (item.activated && item.url) {
+          window.open(item.url, "_blank", "noopener,noreferrer");
+        } else if (item.activated && item.address) {
+          showPending(item.label, "Send " + item.priceUsd + " USDC on " + item.network + " to: " + item.address);
+        } else {
+          showPending(item.label, item.note || "This checkout rail is not yet live.");
+        }
+      });
+    });
+
+    var affGrid = document.getElementById("affiliate-grid");
+    if (affGrid && Array.isArray(cfg.affiliates)) {
+      affGrid.innerHTML = cfg.affiliates.map(function (a) {
+        var actionHtml = a.activated && a.url
+          ? '<a class="btn" href="' + a.url + '" target="_blank" rel="sponsored noopener noreferrer">Visit Partner</a>'
+          : '<button type="button" class="btn" data-partner-pending="' + a.name + '">Pending Partner Link</button>';
+        return (
+          '<article class="card">' +
+          '<span class="badge badge-warn">' + a.category + '</span>' +
+          '<h3 style="margin-top:8px">' + a.name + '</h3>' +
+          '<p style="font-size:14px;color:var(--text-muted);margin:0 0 12px">' + a.desc + '</p>' +
+          actionHtml +
+          '</article>'
+        );
+      }).join("");
+      affGrid.querySelectorAll("[data-partner-pending]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showPending(btn.getAttribute("data-partner-pending"), "Affiliate partner link will appear here after commercial approval.");
+        });
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
+    initQuickCalc();
+    initFeeCalc();
+    initArbCalc();
+    initKellyCalc();
+    initTailCalc();
+    initMonetization();
+  });
+})();

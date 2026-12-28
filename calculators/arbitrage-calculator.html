@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Binary &amp; NegRisk Arbitrage Calculator — PolyEdge Tools</title>
+  <meta name="description" content="Calculate Binary YES+NO and multi-outcome NegRisk prediction market arbitrage parity, fee-adjusted net edge, APY, weakest-leg depth, and incomplete-set risk." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/calculators/arbitrage-calculator.html" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="polymarket-fee-calculator.html">Fee Curve</a>
+        <a class="active" href="arbitrage-calculator.html">Arbitrage</a>
+        <a href="kelly-sizer.html">Kelly Sizer</a>
+        <a href="tail-carry-scorer.html">Tail Carry</a>
+        <a href="../guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a href="../pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Parity Arb</span>
+      <h1>Binary &amp; NegRisk Arbitrage Calculator</h1>
+      <p class="lead">Evaluate full-set baskets where one winning share redeems for exactly $1.00. Model taker fees across every leg and guard against incomplete augmented NegRisk markets.</p>
+    </section>
+
+    <section class="card">
+      <div class="btn-row" style="margin-bottom:14px">
+        <button type="button" class="btn" id="arb-preset-binary">Preset: Binary YES + NO</button>
+        <button type="button" class="btn" id="arb-preset-negrisk">Preset: 3-Leg NegRisk</button>
+        <button type="button" class="btn btn-primary" id="arb-add-leg">+ Add Outcome Leg</button>
+      </div>
+
+      <div class="field-grid" style="margin-bottom:14px">
+        <div class="field">
+          <label for="arb-fee-mode">Execution Fee Mode</label>
+          <select id="arb-fee-mode">
+            <option value="maker_0">Maker (0% fee on all legs)</option>
+            <option value="taker_1">Taker (theta = 0.01)</option>
+            <option value="taker_5" selected>Taker (theta = 0.05)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="arb-days">Days Until Settlement</label>
+          <input id="arb-days" type="number" min="0.25" step="0.5" value="14" />
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.8fr 1fr 1fr auto;gap:8px;font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">
+        <span>Outcome Label</span>
+        <span>Best Ask ($)</span>
+        <span>Depth ($)</span>
+        <span></span>
+      </div>
+      <div id="arb-rows"></div>
+
+      <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;cursor:pointer">
+        <input type="checkbox" id="arb-incomplete" />
+        Event is augmented or missing exhaustive "Other" outcome (breaks parity guarantee)
+      </label>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="metric-box">
+          <div class="metric-label">Ask Sum</div>
+          <div class="metric-val" id="arb-sum-ask">$0.98</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Modeled Fees</div>
+          <div class="metric-val warn" id="arb-sum-fee">$0.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">All-In Cost</div>
+          <div class="metric-val" id="arb-total-cost">$0.98</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Net Edge / Set</div>
+          <div class="metric-val pos" id="arb-net-edge">+$0.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Annualized APY</div>
+          <div class="metric-val pos" id="arb-apy">+0.0%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Bottleneck Depth</div>
+          <div class="metric-val" id="arb-max-size">$0.00</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn" id="arb-status">Configure legs to evaluate parity edge.</div>
+    </section>
+
+    <section class="section card">
+      <h2>Execution Reality Checklist</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" disabled checked /><span>Sort CLOB bids descending and asks ascending before computing basket costs.</span></li>
+        <li><input type="checkbox" disabled checked /><span>Size baskets by the <strong>weakest</strong> leg depth, never the average depth across legs.</span></li>
+        <li><input type="checkbox" disabled checked /><span>Block augmented NegRisk trees where new outcomes can still be listed before resolution.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Arbitrage Calculator</span>
+      <span><a href="../index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="../assets/monetization.config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

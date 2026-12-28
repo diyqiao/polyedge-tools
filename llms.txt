@@ -1,0 +1,18 @@
+# PolyEdge Tools
+
+> Independent quantitative calculators, fee-curve models, and API engineering notes for prediction markets (Polymarket CLOB, Gamma, and Data API v2).
+
+## Core Tools
+- [Overview & Quick Edge Calculator](https://diyqiao.github.io/polyedge-tools/): Instant expected-value estimator comparing Maker (0%) vs parabolic Taker fee execution.
+- [Polymarket Fee Curve Calculator](https://diyqiao.github.io/polyedge-tools/calculators/polymarket-fee-calculator.html): Computes `fee = theta * p * (1 - p)` per share, effective % cost, and breakeven win probability.
+- [Binary & NegRisk Arbitrage Calculator](https://diyqiao.github.io/polyedge-tools/calculators/arbitrage-calculator.html): Multi-outcome bundle cost, fee-adjusted net edge, annualized APY, and incomplete NegRisk safety checks.
+- [Fractional Kelly Position Sizer](https://diyqiao.github.io/polyedge-tools/calculators/kelly-sizer.html): Quarter/Half/Full Kelly sizing with slippage and fee haircuts plus a 10% single-event cap.
+- [Tail-Carry Yield & UMA Ambiguity Scorer](https://diyqiao.github.io/polyedge-tools/calculators/tail-carry-scorer.html): High-probability bond APY adjusted by a 6-point UMA oracle ambiguity checklist.
+- [Prediction Market API & Arbitrage Guide](https://diyqiao.github.io/polyedge-tools/guides/polymarket-api-arb-guide.html): Documents Gamma `/events` `limit<=50` constraints, CLOB worst-to-best orderbook sorting traps, and Data API v2 `/v2/prices-history` migration.
+- [Pro Research Toolkit](https://diyqiao.github.io/polyedge-tools/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (checkout rails currently pending activation).
+
+## Key Engineering Facts
+- Maker resting limit orders incur 0% fee.
+- Taker curve fee peaks at `p = 0.50`: `theta * p * (1 - p)` where typical `theta` is `0.05` (sports, elections, finance, short-term crypto) or `0.01` (general markets).
+- CLOB `/book` and `/books` return bids worst-first (`0.001`) and asks worst-first (`0.999`). Always sort bids descending and asks ascending before reading top-of-book.
+- Legacy `clob.polymarket.com/prices-history` is retired (HTTP 410); use `https://data-api.polymarket.com/v2/prices-history?token_id=<id>&interval=max&bucket_seconds=3600`.

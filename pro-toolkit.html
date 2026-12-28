@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pro Research Toolkit — PolyEdge Tools</title>
+  <meta name="description" content="Optional one-time starter pack with read-only Python scanner templates, SQLite paper ledger, and chronological Train/OOS calibration notebooks." />
+  <link rel="canonical" href="https://diyqiao.github.io/polyedge-tools/pro-toolkit.html" />
+  <script>(function(){try{var t=localStorage.getItem("polyedge-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "PolyEdge Pro Research Toolkit",
+    "description": "Read-only Python scanner code, SQLite paper-ledger schema, VWAP depth-walk templates, and GPU backtest notebooks for prediction market research.",
+    "offers": {
+      "@type": "Offer",
+      "price": "29",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/PreOrder"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">PE</span>PolyEdge Tools</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="calculators/polymarket-fee-calculator.html">Fee Curve</a>
+        <a href="calculators/arbitrage-calculator.html">Arbitrage</a>
+        <a href="calculators/kelly-sizer.html">Kelly Sizer</a>
+        <a href="calculators/tail-carry-scorer.html">Tail Carry</a>
+        <a href="guides/polymarket-api-arb-guide.html">API Guide</a>
+        <a class="active" href="pro-toolkit.html">Pro Toolkit</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Starter Pack — Pending Checkout Activation</span>
+      <h1>PolyEdge Pro Research Toolkit ($29)</h1>
+      <p class="lead">Everything needed to move from manual calculator checks to disciplined, read-only scanning and out-of-sample calibration — zero auto-execution risk, pure Python stdlib + optional PyTorch CUDA.</p>
+      <div class="callout callout-warn">Checkout status: payment rails are currently pending live merchant verification. Clicking any checkout button below opens an honest status notice and never charges you or fakes completion.</div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <span class="badge badge-ok">What You Get</span>
+        <h2 style="margin-top:8px">Included Deliverables</h2>
+        <ul class="checklist">
+          <li><input type="checkbox" disabled checked /><span>Read-only Gamma + CLOB + Data API v2 Python client with geo-exit guard.</span></li>
+          <li><input type="checkbox" disabled checked /><span>Normalized orderbook sorter and VWAP fill simulator for Binary &amp; NegRisk sets.</span></li>
+          <li><input type="checkbox" disabled checked /><span>SQLite forward paper ledger with deduplication, caps, and auto-settlement.</span></li>
+          <li><input type="checkbox" disabled checked /><span>Chronological Train/OOS calibration notebook ready for cloud GPU sweeps.</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-warn">Payment Rails</span>
+        <h2 style="margin-top:8px">One-Time $29 Checkout Options</h2>
+        <p style="font-size:14px;color:var(--text-muted)">Configured centrally via <code class="inline-code">assets/monetization.config.js</code>.</p>
+        <div class="btn-row" style="flex-direction:column;align-items:stretch;margin-top:14px">
+          <button type="button" class="btn btn-primary" data-checkout="creemPro">Creem.io MoR Checkout ($29 — Card / Apple Pay)</button>
+          <button type="button" class="btn" data-checkout="usdcPolygon">Direct USDC — Polygon PoS ($29)</button>
+          <button type="button" class="btn" data-checkout="usdcSolana">Direct USDC — Solana SPL ($29)</button>
+          <button type="button" class="btn" data-checkout="paddlePro">Backup MoR — Paddle Checkout ($29)</button>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:12px">Primary Merchant-of-Record: Creem.io (3.9% + $0.40, supports Polygon USDC and international bank payouts). Backup: Paddle (5% + $0.50).</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Partner Infrastructure &amp; Affiliate Slots</h2>
+      <div class="grid-3" id="affiliate-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <h3 id="modal-title">Pending Activation</h3>
+      <p id="modal-body" style="font-size:14px;color:var(--text-muted)"></p>
+      <div class="btn-row" style="margin-top:16px">
+        <button type="button" class="btn btn-primary" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PolyEdge Tools — Pro Toolkit</span>
+      <span><a href="index.html">Back to Home</a></span>
+    </div>
+  </footer>
+  <script src="assets/monetization.config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
