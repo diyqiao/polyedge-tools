@@ -14,9 +14,14 @@
 - [UMA Oracle Risks & Calibration Bias Guide](https://diyqiao.github.io/polyedge-tools/guides/polymarket-uma-oracle-risks.html): Six UMA dispute traps, collider bias from `order=volumeNum` sorting, and unbiased 7,009-market Dec 2026 category calibration results.
 - [Pro Research Toolkit](https://diyqiao.github.io/polyedge-tools/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (checkout rails currently pending activation).
 
+## Legal & Policies
+- [Terms of Service](https://diyqiao.github.io/polyedge-tools/terms.html): Software scope, single-user Pro Toolkit license, and Creem.io Merchant of Record disclosure.
+- [Privacy Policy](https://diyqiao.github.io/polyedge-tools/privacy.html): Zero tracking cookies, local theme preference only, hosting logs, and Creem.io payment data notice.
+- [Refund Policy](https://diyqiao.github.io/polyedge-tools/refund.html): 14-day refund window for defective or inaccessible digital downloads and Creem.io MoR buyer safeguard notice.
+
 ## Key Engineering Facts
 - Maker resting limit orders incur 0% fee.
-- Taker curve fee peaks at `p = 0.50`: `theta * p * (1 - p)` where typical `theta` is `0.05` (sports, elections, finance, short-term crypto) or `0.01` (general markets). Kalshi's general indicative taker formula is `ceil(0.07 * C * p * (1 - p))` per order.
+- Taker curve fee peaks at `p = 0.50`: `theta * p * (1 - p)` where typical `theta` is `0.05` (elections, finance, short-term crypto), `0.10` (observed `1000 bps` via live CLOB `/fee-rate` on active sports matches, equating to 8.4%–9.1% effective taker drag on $0.09–$0.16 underdogs), or `0.01` (general markets). Kalshi's general indicative taker formula is `ceil(0.07 * C * p * (1 - p))` per order.
 - CLOB `/book` and `/books` return bids worst-first (`0.001`) and asks worst-first (`0.999`). Always sort bids descending and asks ascending before reading top-of-book.
 - Legacy `clob.polymarket.com/prices-history` is retired (HTTP 410); use `https://data-api.polymarket.com/v2/prices-history?token_id=<id>&interval=max&bucket_seconds=3600`.
 - Unbiased chronological calibration (7,009 `$1,000+` markets, Dec 2–28, 2026, stepped `closedTime` windows) shows ex-post `order=volumeNum` sorting inflated 24h non-micro calibration gaps by +4.24 to +11.88 points: macro/politics at `[0.95, 0.99]` resolved at 97.76% vs 97.43% implied (`n=624`, +0.32%), whereas sports/esports favorites lagged implied odds by -6.16% to -8.14% at 24h.

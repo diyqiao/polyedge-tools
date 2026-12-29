@@ -2,52 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/calculators/polymarket-fee-calculator.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/calculators/arbitrage-calculator.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/calculators/kelly-sizer.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/calculators/tail-carry-scorer.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/calculators/implied-probability-converter.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/guides/polymarket-api-arb-guide.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/guides/polymarket-vs-kalshi-fees.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/guides/polymarket-uma-oracle-risks.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://diyqiao.github.io/polyedge-tools/pro-toolkit.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://diyqiao.github.io/polyedge-tools/terms.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://diyqiao.github.io/polyedge-tools/privacy.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://diyqiao.github.io/polyedge-tools/refund.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.4</priority>
   </url>
 </urlset>
