@@ -591,13 +591,59 @@ code {
 }
 
 .modal-panel {
-  max-width: 480px;
+  max-width: 520px;
   width: 100%;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 22px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.usdc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.usdc-addr-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.usdc-addr-row input,
+.usdc-input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.usdc-addr-row input:focus,
+.usdc-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.usdc-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.usdc-downloads {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .footer-links {

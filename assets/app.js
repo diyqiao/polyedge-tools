@@ -319,7 +319,7 @@
     update();
   }
 
-  // Honest monetization modal wiring
+  // Honest monetization + live instant USDC checkout modal wiring
   function initMonetization() {
     var cfg = window.POLYEDGE_MONETIZATION;
     if (!cfg) return;
@@ -329,10 +329,168 @@
     var mBody = document.getElementById("modal-body");
     var mClose = document.getElementById("modal-close");
 
+    function clearDynamic() {
+      var prev = document.getElementById("usdc-dynamic-box");
+      if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+    }
+
     function showPending(title, note) {
       if (!modal) return;
+      clearDynamic();
       mTitle.textContent = title + " — Pending Activation";
       mBody.textContent = note + " No payment has been charged and no fake order was created.";
+      modal.classList.add("open");
+    }
+
+    function showUsdcCheckout(key, item) {
+      if (!modal) return;
+      clearDynamic();
+      var isSol = key.toLowerCase().indexOf("solana") >= 0 || (item.network || "").toLowerCase().indexOf("solana") >= 0;
+      var netKey = isSol ? "solana" : "polygon";
+      var productId = item.productId || cfg.productId || "polyedge";
+      var verifyUrl = cfg.verifyApiUrl || "";
+      var supportEmail = cfg.supportEmail || "support@polyedgelab.com";
+      var minAmt = Number(item.minUsd || (Number(item.priceUsd || 29) - 0.5)).toFixed(2);
+
+      mTitle.textContent = item.label || "Instant USDC Checkout";
+      mBody.textContent = "Send $" + item.priceUsd + " USDC on " + item.network + " to the address below, then paste your transaction hash to verify on-chain and unlock instant download.";
+
+      var wrap = document.createElement("div");
+      wrap.id = "usdc-dynamic-box";
+      wrap.className = "usdc-box";
+
+      var addrLbl = document.createElement("label");
+      addrLbl.className = "usdc-label";
+      addrLbl.setAttribute("for", "usdc-addr-input");
+      addrLbl.textContent = item.network + " receiving address";
+      wrap.appendChild(addrLbl);
+
+      var addrRow = document.createElement("div");
+      addrRow.className = "usdc-addr-row";
+      var addrInp = document.createElement("input");
+      addrInp.id = "usdc-addr-input";
+      addrInp.type = "text";
+      addrInp.readOnly = true;
+      addrInp.value = item.address;
+      addrRow.appendChild(addrInp);
+
+      var copyBtn = document.createElement("button");
+      copyBtn.id = "usdc-copy-btn";
+      copyBtn.type = "button";
+      copyBtn.className = "btn";
+      copyBtn.textContent = "Copy";
+      copyBtn.addEventListener("click", function () {
+        var val = addrInp.value;
+        function done() {
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = "Copy"; }, 1500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done).catch(function () {
+            addrInp.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            done();
+          });
+        } else {
+          addrInp.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          done();
+        }
+      });
+      addrRow.appendChild(copyBtn);
+      wrap.appendChild(addrRow);
+
+      var txLbl = document.createElement("label");
+      txLbl.className = "usdc-label";
+      txLbl.setAttribute("for", "usdc-tx-input");
+      txLbl.textContent = isSol ? "Solana transaction signature" : "Polygon transaction hash (0x...)";
+      wrap.appendChild(txLbl);
+
+      var txInp = document.createElement("input");
+      txInp.id = "usdc-tx-input";
+      txInp.className = "usdc-input";
+      txInp.type = "text";
+      txInp.placeholder = isSol ? "Paste base58 signature after sending" : "0x... (66 characters)";
+      wrap.appendChild(txInp);
+
+      var emailInp = document.createElement("input");
+      emailInp.id = "usdc-email-input";
+      emailInp.className = "usdc-input";
+      emailInp.type = "email";
+      emailInp.placeholder = "Optional receipt email (for manual support)";
+      wrap.appendChild(emailInp);
+
+      var verifyBtn = document.createElement("button");
+      verifyBtn.id = "usdc-verify-btn";
+      verifyBtn.type = "button";
+      verifyBtn.className = "btn btn-primary";
+      verifyBtn.textContent = "Verify Payment & Unlock Download";
+      wrap.appendChild(verifyBtn);
+
+      var statusBox = document.createElement("div");
+      statusBox.id = "usdc-status-box";
+      statusBox.className = "callout";
+      statusBox.textContent = "Minimum accepted: $" + minAmt + " USDC. Support: " + supportEmail + ".";
+      wrap.appendChild(statusBox);
+
+      verifyBtn.addEventListener("click", function () {
+        var tx = (txInp.value || "").trim();
+        var email = (emailInp.value || "").trim();
+        if (!tx) {
+          statusBox.className = "callout callout-risk";
+          statusBox.textContent = "Enter your transaction hash first. No order has been created.";
+          return;
+        }
+        if (!verifyUrl) {
+          statusBox.className = "callout callout-warn";
+          statusBox.textContent = "Automated verification endpoint is offline. Email " + supportEmail + " with txHash " + tx + ".";
+          return;
+        }
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = "Checking on-chain...";
+        statusBox.className = "callout";
+        statusBox.textContent = "Querying " + item.network + " mainnet...";
+
+        fetch(verifyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ product: productId, network: netKey, tx_hash: tx, email: email })
+        })
+          .then(function (resp) {
+            return resp.json().then(function (data) { return { ok: resp.ok, status: resp.status, data: data }; });
+          })
+          .then(function (res) {
+            if (res.ok && res.data && res.data.ok && Array.isArray(res.data.downloads)) {
+              statusBox.className = "callout callout-ok";
+              statusBox.textContent = "Verified $" + Number(res.data.amount_usdc).toFixed(2) + " USDC on " + res.data.network + ". Download link(s) expire in 24 hours:";
+              var dlWrap = document.createElement("div");
+              dlWrap.className = "usdc-downloads";
+              res.data.downloads.forEach(function (dl) {
+                var a = document.createElement("a");
+                a.className = "btn btn-primary";
+                a.href = dl.url;
+                a.rel = "noopener";
+                a.textContent = "Download " + dl.filename;
+                dlWrap.appendChild(a);
+              });
+              statusBox.appendChild(dlWrap);
+            } else {
+              statusBox.className = "callout callout-risk";
+              var msg = (res.data && res.data.error) ? res.data.error : "Payment could not be verified yet.";
+              statusBox.textContent = msg + " If you already sent funds, email " + supportEmail + " with your txHash.";
+            }
+          })
+          .catch(function () {
+            statusBox.className = "callout callout-warn";
+            statusBox.textContent = "Could not reach verification server. Please retry or email " + supportEmail + " with your txHash.";
+          })
+          .finally(function () {
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = "Verify Payment & Unlock Download";
+          });
+      });
+
+      mBody.insertAdjacentElement("afterend", wrap);
       modal.classList.add("open");
     }
 
@@ -352,7 +510,7 @@
         if (item.activated && item.url) {
           window.open(item.url, "_blank", "noopener,noreferrer");
         } else if (item.activated && item.address) {
-          showPending(item.label, "Send " + item.priceUsd + " USDC on " + item.network + " to: " + item.address);
+          showUsdcCheckout(key, item);
         } else {
           showPending(item.label, item.note || "This checkout rail is not yet live.");
         }

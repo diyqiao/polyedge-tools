@@ -28,7 +28,7 @@
       "@type": "Offer",
       "price": "29",
       "priceCurrency": "USD",
-      "availability": "https://schema.org/PreOrder"
+      "availability": "https://schema.org/InStock"
     }
   }
   </script>
@@ -52,10 +52,10 @@
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow">Starter Pack — Pending Checkout Activation</span>
+      <span class="eyebrow">Live Instant USDC Checkout — Card Rail Pending</span>
       <h1>PolyEdge Pro Research Toolkit ($29)</h1>
       <p class="lead">Everything needed to move from manual calculator checks to disciplined, read-only scanning and out-of-sample calibration — zero auto-execution risk, pure Python stdlib + optional PyTorch CUDA.</p>
-      <div class="callout callout-warn">Checkout status: payment rails are currently pending live merchant verification. Clicking any checkout button below opens an honest status notice and never charges you or fakes completion.</div>
+      <div class="callout callout-ok">Checkout status: instant USDC checkout on Polygon PoS and Solana SPL is live with on-chain verification and 24-hour signed downloads. Creem.io and Paddle card rails remain pending merchant verification and never charge you while pending.</div>
     </section>
 
     <section class="grid-2">
@@ -71,17 +71,27 @@
       </article>
 
       <article class="card">
-        <span class="badge badge-warn">Payment Rails</span>
+        <span class="badge badge-ok">Instant Delivery</span>
         <h2 style="margin-top:8px">One-Time $29 Checkout Options</h2>
-        <p style="font-size:14px;color:var(--text-muted)">Configured centrally via <code class="inline-code">assets/monetization.config.js</code>.</p>
+        <p style="font-size:14px;color:var(--text-muted)">USDC transfers verify directly on-chain and unlock signed ZIP download links immediately. Configured via <code class="inline-code">assets/monetization.config.js</code>.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;margin-top:14px">
-          <button type="button" class="btn btn-primary" data-checkout="creemPro">Creem.io MoR Checkout ($29 — Card / Apple Pay)</button>
-          <button type="button" class="btn" data-checkout="usdcPolygon">Direct USDC — Polygon PoS ($29)</button>
-          <button type="button" class="btn" data-checkout="usdcSolana">Direct USDC — Solana SPL ($29)</button>
-          <button type="button" class="btn" data-checkout="paddlePro">Backup MoR — Paddle Checkout ($29)</button>
+          <button type="button" class="btn btn-primary" data-checkout="usdcPolygon">Instant USDC — Polygon PoS ($29)</button>
+          <button type="button" class="btn btn-primary" data-checkout="usdcSolana">Instant USDC — Solana SPL ($29)</button>
+          <button type="button" class="btn" data-checkout="creemPro">Creem.io MoR Checkout ($29 — Card / Apple Pay, Pending)</button>
+          <button type="button" class="btn" data-checkout="paddlePro">Backup MoR — Paddle Checkout ($29, Pending)</button>
         </div>
-        <p style="font-size:13px;color:var(--text-muted);margin-top:12px">Primary Merchant-of-Record: Creem.io (3.9% + $0.40, supports Polygon USDC and international bank payouts). Backup: Paddle (5% + $0.50).</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:12px">Instant crypto rails accept native Polygon USDC or Solana SPL USDC ($28.50 minimum to absorb minor network dust). Card MoR rail pending: Creem.io (3.9% + $0.40) and backup Paddle (5% + $0.50).</p>
       </article>
+    </section>
+
+    <section class="section card" aria-labelledby="bundle-heading">
+      <span class="badge badge-ok">Save $9</span>
+      <h2 id="bundle-heading" style="margin-top:8px">Cross-Pack Quant Research Bundle ($49)</h2>
+      <p style="font-size:14px;color:var(--text-muted)">Includes both the <strong>PolyEdge Pro Research Toolkit</strong> and the <a href="https://fundingedgetools.com/pro-toolkit.html">FundingEdge Pro Research Toolkit</a> (perpetual funding APR normalizer, Perp vs CFD cost crossover, dual-currency payoff evaluator, and basis sizer) in one on-chain verification — $49 instead of $58 separately.</p>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn btn-primary" data-checkout="bundlePolygon">Buy Both Packs — Polygon USDC ($49)</button>
+        <button type="button" class="btn" data-checkout="bundleSolana">Buy Both Packs — Solana USDC ($49)</button>
+      </div>
     </section>
 
     <section class="section card" aria-labelledby="mor-compliance-heading">

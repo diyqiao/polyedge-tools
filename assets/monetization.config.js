@@ -5,67 +5,90 @@
  * and never simulate a completed payment.
  */
 window.POLYEDGE_MONETIZATION = {
-  brand: "PolyEdge Tools",
-  version: "2026.12",
-  contactLabel: "Support channel opens upon merchant activation",
-  checkouts: {
-    creemPro: {
-      label: "Buy Pro Toolkit via Creem.io (Card / Apple Pay)",
-      priceUsd: 29,
-      feeSummary: "MoR fee: 3.9% + $0.40 | Supports Polygon USDC & bank payouts",
-      url: "",
-      activated: false,
-      note: "Creem.io Merchant-of-Record checkout link is pending live approval."
+  "brand": "PolyEdge Tools",
+  "version": "2026.12",
+  "contactLabel": "Support: support@polyedgelab.com",
+  "checkouts": {
+    "creemPro": {
+      "label": "Buy Pro Toolkit via Creem.io (Card / Apple Pay)",
+      "priceUsd": 29,
+      "feeSummary": "MoR fee: 3.9% + $0.40 | Supports Polygon USDC & bank payouts",
+      "url": "",
+      "activated": false,
+      "note": "Creem.io Merchant-of-Record checkout link is pending live approval."
     },
-    paddlePro: {
-      label: "Backup Checkout via Paddle",
-      priceUsd: 29,
-      feeSummary: "MoR fee: 5% + $0.50 | Monthly payout via Payoneer or SWIFT",
-      url: "",
-      activated: false,
-      note: "Paddle backup checkout URL is pending live approval."
+    "paddlePro": {
+      "label": "Backup Checkout via Paddle",
+      "priceUsd": 29,
+      "feeSummary": "MoR fee: 5% + $0.50 | Monthly payout via Payoneer or SWIFT",
+      "url": "",
+      "activated": false,
+      "note": "Paddle backup checkout URL is pending live approval."
     },
-    usdcPolygon: {
-      label: "Pay $29 USDC (Polygon Network)",
-      priceUsd: 29,
-      network: "Polygon PoS (USDC native)",
-      address: "",
-      activated: false,
-      note: "Dedicated receiving address is pending deployment of the order verification webhook."
+    "usdcPolygon": {
+      "label": "Pay $29 USDC (Polygon Network)",
+      "priceUsd": 29,
+      "network": "Polygon PoS (USDC native)",
+      "address": "0x203DDb3f17871B98f3a86B4623401AF5404E5608",
+      "activated": true,
+      "note": "Polygon PoS native USDC rail active."
     },
-    usdcSolana: {
-      label: "Pay $29 USDC (Solana Network)",
-      priceUsd: 29,
-      network: "Solana (SPL USDC)",
-      address: "",
-      activated: false,
-      note: "Dedicated Solana USDC address is pending deployment."
+    "usdcSolana": {
+      "label": "Pay $29 USDC (Solana Network)",
+      "priceUsd": 29,
+      "network": "Solana (SPL USDC)",
+      "address": "HmVnYEi7t2bNhZMpLUAbW38WeduMd1mkzF3dXq3AfwGi",
+      "activated": true,
+      "note": "Solana SPL USDC rail active."
+    },
+    "bundlePolygon": {
+      "label": "Buy Both Packs \u2014 $49 USDC (Polygon Network)",
+      "productId": "bundle",
+      "priceUsd": 49,
+      "minUsd": 48.5,
+      "network": "Polygon PoS (USDC native)",
+      "address": "0x203DDb3f17871B98f3a86B4623401AF5404E5608",
+      "activated": true,
+      "note": "Cross-pack bundle Polygon PoS native USDC rail active."
+    },
+    "bundleSolana": {
+      "label": "Buy Both Packs \u2014 $49 USDC (Solana Network)",
+      "productId": "bundle",
+      "priceUsd": 49,
+      "minUsd": 48.5,
+      "network": "Solana (SPL USDC)",
+      "address": "HmVnYEi7t2bNhZMpLUAbW38WeduMd1mkzF3dXq3AfwGi",
+      "activated": true,
+      "note": "Cross-pack bundle Solana SPL USDC rail active."
     }
   },
-  affiliates: [
+  "affiliates": [
     {
-      name: "Charting & Event Alerting Workspace",
-      category: "Analytics",
-      desc: "Multi-timeframe overlays and webhook alerts for macro catalysts driving prediction odds.",
-      tag: "Partner Slot",
-      url: "",
-      activated: false
+      "name": "Charting & Event Alerting Workspace",
+      "category": "Analytics",
+      "desc": "Multi-timeframe overlays and webhook alerts for macro catalysts driving prediction odds.",
+      "tag": "Partner Slot",
+      "url": "",
+      "activated": false
     },
     {
-      name: "Low-Latency Polygon RPC Provider",
-      category: "Infrastructure",
-      desc: "Dedicated archive and WebSocket nodes for orderbook indexing and settlement tracking.",
-      tag: "Partner Slot",
-      url: "",
-      activated: false
+      "name": "Low-Latency Polygon RPC Provider",
+      "category": "Infrastructure",
+      "desc": "Dedicated archive and WebSocket nodes for orderbook indexing and settlement tracking.",
+      "tag": "Partner Slot",
+      "url": "",
+      "activated": false
     },
     {
-      name: "Hardware Wallet Cold Storage",
-      category: "Security",
-      desc: "Air-gapped signing devices to isolate long-term USDC reserves from hot trading keys.",
-      tag: "Partner Slot",
-      url: "",
-      activated: false
+      "name": "Hardware Wallet Cold Storage",
+      "category": "Security",
+      "desc": "Air-gapped signing devices to isolate long-term USDC reserves from hot trading keys.",
+      "tag": "Partner Slot",
+      "url": "",
+      "activated": false
     }
-  ]
+  ],
+  "supportEmail": "support@polyedgelab.com",
+  "verifyApiUrl": "https://lisahost-us3.taild78432.ts.net/api/usdc-verify",
+  "productId": "polyedge"
 };
