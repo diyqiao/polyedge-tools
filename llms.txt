@@ -3,21 +3,21 @@
 > Independent quantitative calculators, fee-curve models, and API engineering notes for prediction markets (Polymarket CLOB, Gamma, and Data API v2).
 
 ## Core Tools
-- [Overview & Quick Edge Calculator](https://diyqiao.github.io/polyedge-tools/): Instant expected-value estimator comparing Maker (0%) vs parabolic Taker fee execution.
-- [Polymarket Fee Curve Calculator](https://diyqiao.github.io/polyedge-tools/calculators/polymarket-fee-calculator.html): Computes `fee = theta * p * (1 - p)` per share, effective % cost, and breakeven win probability.
-- [Binary & NegRisk Arbitrage Calculator](https://diyqiao.github.io/polyedge-tools/calculators/arbitrage-calculator.html): Multi-outcome bundle cost, fee-adjusted net edge, annualized APY, and incomplete NegRisk safety checks.
-- [Fractional Kelly Position Sizer](https://diyqiao.github.io/polyedge-tools/calculators/kelly-sizer.html): Quarter/Half/Full Kelly sizing with slippage and fee haircuts plus a 10% single-event cap.
-- [Tail-Carry Yield & UMA Ambiguity Scorer](https://diyqiao.github.io/polyedge-tools/calculators/tail-carry-scorer.html): High-probability bond APY adjusted by a 6-point UMA oracle ambiguity checklist and unbiased Dec 2026 calibration table.
-- [Implied Probability & No-Vig Odds Converter](https://diyqiao.github.io/polyedge-tools/calculators/implied-probability-converter.html): Bidirectional share-price, decimal, American, and fractional odds converter with sportsbook vig removal vs Polymarket Maker/Taker EV.
-- [Prediction Market API & Arbitrage Guide](https://diyqiao.github.io/polyedge-tools/guides/polymarket-api-arb-guide.html): Documents Gamma `/events` `limit<=50` constraints, CLOB worst-to-best orderbook sorting traps, and Data API v2 `/v2/prices-history` migration.
-- [Polymarket vs Kalshi Fees Guide](https://diyqiao.github.io/polyedge-tools/guides/polymarket-vs-kalshi-fees.html): Side-by-side parabolic fee math (Polymarket Maker 0% and `theta=0.01/0.05` vs Kalshi indicative `ceil(0.07 * C * p * (1 - p))`) and Polygon USDC vs USD fiat settlement.
-- [UMA Oracle Risks & Calibration Bias Guide](https://diyqiao.github.io/polyedge-tools/guides/polymarket-uma-oracle-risks.html): Six UMA dispute traps, collider bias from `order=volumeNum` sorting, and unbiased 7,009-market Dec 2026 category calibration results.
-- [Pro Research Toolkit](https://diyqiao.github.io/polyedge-tools/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (checkout rails currently pending activation).
+- [Overview & Quick Edge Calculator](https://polyedgelab.com/): Instant expected-value estimator comparing Maker (0%) vs parabolic Taker fee execution.
+- [Polymarket Fee Curve Calculator](https://polyedgelab.com/calculators/polymarket-fee-calculator.html): Computes `fee = theta * p * (1 - p)` per share, effective % cost, and breakeven win probability.
+- [Binary & NegRisk Arbitrage Calculator](https://polyedgelab.com/calculators/arbitrage-calculator.html): Multi-outcome bundle cost, fee-adjusted net edge, annualized APY, and incomplete NegRisk safety checks.
+- [Fractional Kelly Position Sizer](https://polyedgelab.com/calculators/kelly-sizer.html): Quarter/Half/Full Kelly sizing with slippage and fee haircuts plus a 10% single-event cap.
+- [Tail-Carry Yield & UMA Ambiguity Scorer](https://polyedgelab.com/calculators/tail-carry-scorer.html): High-probability bond APY adjusted by a 6-point UMA oracle ambiguity checklist and unbiased Dec 2026 calibration table.
+- [Implied Probability & No-Vig Odds Converter](https://polyedgelab.com/calculators/implied-probability-converter.html): Bidirectional share-price, decimal, American, and fractional odds converter with sportsbook vig removal vs Polymarket Maker/Taker EV.
+- [Prediction Market API & Arbitrage Guide](https://polyedgelab.com/guides/polymarket-api-arb-guide.html): Documents Gamma `/events` `limit<=50` constraints, CLOB worst-to-best orderbook sorting traps, and Data API v2 `/v2/prices-history` migration.
+- [Polymarket vs Kalshi Fees Guide](https://polyedgelab.com/guides/polymarket-vs-kalshi-fees.html): Side-by-side parabolic fee math (Polymarket Maker 0% and `theta=0.01/0.05` vs Kalshi indicative `ceil(0.07 * C * p * (1 - p))`) and Polygon USDC vs USD fiat settlement.
+- [UMA Oracle Risks & Calibration Bias Guide](https://polyedgelab.com/guides/polymarket-uma-oracle-risks.html): Six UMA dispute traps, collider bias from `order=volumeNum` sorting, and unbiased 7,009-market Dec 2026 category calibration results.
+- [Pro Research Toolkit](https://polyedgelab.com/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (checkout rails currently pending activation).
 
 ## Legal & Policies
-- [Terms of Service](https://diyqiao.github.io/polyedge-tools/terms.html): Software scope, single-user Pro Toolkit license, and Creem.io Merchant of Record disclosure.
-- [Privacy Policy](https://diyqiao.github.io/polyedge-tools/privacy.html): Zero tracking cookies, local theme preference only, hosting logs, and Creem.io payment data notice.
-- [Refund Policy](https://diyqiao.github.io/polyedge-tools/refund.html): 14-day refund window for defective or inaccessible digital downloads and Creem.io MoR buyer safeguard notice.
+- [Terms of Service](https://polyedgelab.com/terms.html): Software scope, single-user Pro Toolkit license, and Creem.io Merchant of Record disclosure.
+- [Privacy Policy](https://polyedgelab.com/privacy.html): Zero tracking cookies, local theme preference only, hosting logs, and Creem.io payment data notice.
+- [Refund Policy](https://polyedgelab.com/refund.html): 14-day refund window for defective or inaccessible digital downloads and Creem.io MoR buyer safeguard notice.
 
 ## Key Engineering Facts
 - Maker resting limit orders incur 0% fee.

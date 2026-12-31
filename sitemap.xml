@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/</loc>
+    <loc>https://polyedgelab.com/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/calculators/polymarket-fee-calculator.html</loc>
+    <loc>https://polyedgelab.com/calculators/polymarket-fee-calculator.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/calculators/arbitrage-calculator.html</loc>
+    <loc>https://polyedgelab.com/calculators/arbitrage-calculator.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/calculators/kelly-sizer.html</loc>
+    <loc>https://polyedgelab.com/calculators/kelly-sizer.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/calculators/tail-carry-scorer.html</loc>
+    <loc>https://polyedgelab.com/calculators/tail-carry-scorer.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/calculators/implied-probability-converter.html</loc>
+    <loc>https://polyedgelab.com/calculators/implied-probability-converter.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/guides/polymarket-api-arb-guide.html</loc>
+    <loc>https://polyedgelab.com/guides/polymarket-api-arb-guide.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/guides/polymarket-vs-kalshi-fees.html</loc>
+    <loc>https://polyedgelab.com/guides/polymarket-vs-kalshi-fees.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/guides/polymarket-uma-oracle-risks.html</loc>
+    <loc>https://polyedgelab.com/guides/polymarket-uma-oracle-risks.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/pro-toolkit.html</loc>
+    <loc>https://polyedgelab.com/pro-toolkit.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/terms.html</loc>
+    <loc>https://polyedgelab.com/terms.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/privacy.html</loc>
+    <loc>https://polyedgelab.com/privacy.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://diyqiao.github.io/polyedge-tools/refund.html</loc>
+    <loc>https://polyedgelab.com/refund.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.4</priority>
   </url>

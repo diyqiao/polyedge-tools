@@ -37,4 +37,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://diyqiao.github.io/polyedge-tools/sitemap.xml
+Sitemap: https://polyedgelab.com/sitemap.xml
