@@ -20,6 +20,9 @@
 - [DeFi Stablecoin Yield & Pendle PT MCP](https://apify.com/breathtaking_tourist/defi-stable-yield-mcp) ([GitHub](https://github.com/diyqiao/defi-stable-yield-mcp)): DeFiLlama tiered stablecoin yields, Pendle v2 fixed PT markets, and HLP risk-adjusted allocator ($0.001-$0.003/call).
 - [SEC EDGAR Filings & XBRL MCP](https://apify.com/breathtaking_tourist/sec-edgar-filings-mcp) ([GitHub](https://github.com/diyqiao/sec-edgar-filings-mcp)): Official US SEC CIK lookup, 10-K/10-Q/8-K filings, and US GAAP XBRL financials ($0.001-$0.004/call).
 - [Domain RDAP, DNS, GEO Audit & Wayback MCP](https://apify.com/breathtaking_tourist/domain-geo-dns-intel-mcp) ([GitHub](https://github.com/diyqiao/domain-geo-dns-intel-mcp)): RDAP expiry, Cloudflare DoH DNS, AI/GEO audit (`llms.txt`, `robots.txt`, JSON-LD), and Wayback history ($0.002-$0.003/call).
+- [Crypto DEX Arbitrage & Trending Pool MCP (GitHub, Apify Store Queued)](https://github.com/diyqiao/crypto-dex-arb-mcp): GeckoTerminal trending pools, DexScreener top boosts, cross-DEX spread comparison, and AMM arb calculator ($0.001-$0.003/call).
+- [AI LLM Pricing Benchmark & Cost Estimator MCP (GitHub, Apify Store Queued)](https://github.com/diyqiao/ai-llm-pricing-bench-mcp): Live OpenRouter 489+ model token pricing table, provider comparisons, and cached multi-step agent cost projection ($0.001-$0.002/call).
+- [Web3 Bug Bounty & Audit Contest Radar MCP (GitHub, Apify Store Queued)](https://github.com/diyqiao/web3-bounty-radar-mcp): Immunefi bug bounties, Sherlock audit contests, DeFiLlama exploits, and hourly ROI scorer ($0.001-$0.003/call).
 
 ## Legal & Policies
 - [Terms of Service](https://polyedgelab.com/terms.html): Software scope, single-user Pro Toolkit license, and Creem.io Merchant of Record disclosure.
