@@ -9,13 +9,38 @@ window.POLYEDGE_MONETIZATION = {
   "version": "2026.12",
   "contactLabel": "Support: support@polyedgelab.com",
   "checkouts": {
+    "gumroadPro": {
+      "label": "Buy Pro Toolkit via Card / PayPal / Apple Pay (Gumroad)",
+      "priceUsd": 29,
+      "feeSummary": "Merchant of Record checkout via Gumroad | Cards, Apple Pay & PayPal",
+      "url": "https://quantedgelab.gumroad.com/l/polyedge-pro-toolkit",
+      "activated": true,
+      "note": "Live Gumroad Merchant-of-Record checkout."
+    },
+    "gumroadBundle": {
+      "label": "Buy Both Packs via Card / PayPal ($49 — Gumroad)",
+      "productId": "bundle",
+      "priceUsd": 49,
+      "feeSummary": "PolyEdge + FundingEdge v1.0 ZIPs | Save $9",
+      "url": "https://quantedgelab.gumroad.com/l/quant-research-bundle",
+      "activated": true,
+      "note": "Live Gumroad bundle checkout."
+    },
+    "dodoPro": {
+      "label": "Backup Card Checkout via Dodo Payments",
+      "priceUsd": 29,
+      "feeSummary": "MoR fee: 4.0% + $0.40 | Cards & local wallets",
+      "url": "",
+      "activated": false,
+      "note": "Dodo Payments Merchant-of-Record onboarding is in identity verification."
+    },
     "creemPro": {
       "label": "Buy Pro Toolkit via Creem.io (Card / Apple Pay)",
       "priceUsd": 29,
       "feeSummary": "MoR fee: 3.9% + $0.40 | Supports Polygon USDC & bank payouts",
       "url": "",
       "activated": false,
-      "note": "Creem.io Merchant-of-Record checkout link is pending live approval."
+      "note": "Creem.io Merchant-of-Record verification is pending human review."
     },
     "paddlePro": {
       "label": "Backup Checkout via Paddle",
