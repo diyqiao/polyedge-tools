@@ -350,10 +350,10 @@
       var productId = item.productId || cfg.productId || "polyedge";
       var verifyUrl = cfg.verifyApiUrl || "";
       var supportEmail = cfg.supportEmail || "support@polyedgelab.com";
-      var minAmt = Number(item.minUsd || (Number(item.priceUsd || 29) - 0.5)).toFixed(2);
+      var minAmt = Number(item.minUsd || item.priceUsd).toFixed(2);
 
       mTitle.textContent = item.label || "Instant USDC Checkout";
-      mBody.textContent = "Send $" + item.priceUsd + " USDC on " + item.network + " to the address below, then paste your transaction hash to verify on-chain and unlock instant download.";
+      mBody.textContent = "Send $" + Number(item.priceUsd).toFixed(2) + " USDC on " + item.network + " to the address below, then paste your transaction hash to verify on-chain and unlock instant download.";
 
       var wrap = document.createElement("div");
       wrap.id = "usdc-dynamic-box";

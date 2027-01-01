@@ -702,3 +702,14 @@ code {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Keep pricing and the first payment option below the sticky navigation. */
+#buy-toolkit { scroll-margin-top: 90px; }
+#buy-toolkit ~ .btn-row .btn,
+#bundle-heading ~ .btn-row .btn { min-height: 44px; }
+.checkout-other { margin-top: 14px; }
+.checkout-other > summary { cursor: pointer; padding: 12px 0; }
+.checkout-other[open] { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  #buy-toolkit { scroll-margin-top: 188px; }
+}

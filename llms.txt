@@ -12,7 +12,7 @@
 - [Prediction Market API & Arbitrage Guide](https://polyedgelab.com/guides/polymarket-api-arb-guide.html): Documents Gamma `/events` `limit<=50` constraints, CLOB worst-to-best orderbook sorting traps, and Data API v2 `/v2/prices-history` migration.
 - [Polymarket vs Kalshi Fees Guide](https://polyedgelab.com/guides/polymarket-vs-kalshi-fees.html): Side-by-side parabolic fee math (Polymarket Maker 0% and `theta=0.01/0.05` vs Kalshi indicative `ceil(0.07 * C * p * (1 - p))`) and Polygon USDC vs USD fiat settlement.
 - [UMA Oracle Risks & Calibration Bias Guide](https://polyedgelab.com/guides/polymarket-uma-oracle-risks.html): Six UMA dispute traps, collider bias from `order=volumeNum` sorting, and unbiased 7,009-market Dec 2026 category calibration results.
-- [Pro Research Toolkit ($29)](https://polyedgelab.com/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (live via Gumroad for card, Apple Pay, and PayPal, plus instant on-chain Polygon/Solana USDC; backup Creem.io and Dodo Payments rails pending verification).
+- [Pro Research Toolkit ($4.99)](https://polyedgelab.com/pro-toolkit.html) — Compare implied odds with outcomes across 7,009 markets. Preview five rows of calibration data before you buy the offline Python tools and CSV files.
 
 ## Live MCP Servers (Apify Store & GitHub)
 - [Polymarket CLOB Edge MCP](https://apify.com/breathtaking_tourist/polymarket-clob-edge-mcp) ([GitHub](https://github.com/diyqiao/polymarket-clob-edge-mcp)): CLOB orderbook scanning, VWAP edge sizing, rewards safety, and NegRisk multi-outcome arb checks ($0.002-$0.004/call).
