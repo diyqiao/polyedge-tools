@@ -25,9 +25,9 @@
 - [Web3 Bug Bounty & Audit Contest Radar MCP (GitHub, Apify Store Queued)](https://github.com/diyqiao/web3-bounty-radar-mcp): Immunefi bug bounties, Sherlock audit contests, DeFiLlama exploits, and hourly ROI scorer ($0.001-$0.003/call).
 
 ## Legal & Policies
-- [Terms of Service](https://polyedgelab.com/terms.html): Software scope, single-user Pro Toolkit license, and Creem.io Merchant of Record disclosure.
-- [Privacy Policy](https://polyedgelab.com/privacy.html): Zero tracking cookies, local theme preference only, hosting logs, and Creem.io payment data notice.
-- [Refund Policy](https://polyedgelab.com/refund.html): 14-day refund window for defective or inaccessible digital downloads and Creem.io MoR buyer safeguard notice.
+- [Terms of Service](https://polyedgelab.com/terms.html): Software scope, single-user Pro Toolkit license, and Gumroad and direct USDC payment terms.
+- [Privacy Policy](https://polyedgelab.com/privacy.html): Zero tracking cookies, local theme preference only, hosting logs, and Gumroad and USDC order data.
+- [Refund Policy](https://polyedgelab.com/refund.html): 14-day refund window for defective or inaccessible digital downloads with the correct contact for each payment method.
 
 ## Key Engineering Facts
 - Maker resting limit orders incur 0% fee.
