@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.polyedgelab/defi-stable-yield-mcp",
+  "version": "1.0.0",
+  "title": "DeFi Stablecoin Yield & Pendle PT MCP",
+  "description": "DeFiLlama tiered stablecoin yields, Pendle v2 fixed PT markets, and risk-adjusted allocator metrics.",
+  "websiteUrl": "https://polyedgelab.com/pro-toolkit.html",
+  "repository": {
+    "url": "https://github.com/diyqiao/defi-stable-yield-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=breathtaking_tourist/defi-stable-yield-mcp"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?actors=breathtaking_tourist/defi-stable-yield-mcp",
+        "authentication": "api_key",
+        "cost": "paid"
+      }
+    ]
+  }
+}

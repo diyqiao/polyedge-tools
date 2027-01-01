@@ -1,0 +1,45 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://polyedgelab.com",
+    "displayName": "PolyEdge & QuantEdge MCP Suite",
+    "documentationUrl": "https://polyedgelab.com/pro-toolkit.html"
+  },
+  "entries": [
+    {
+      "url": "https://polyedgelab.com/.well-known/mcp/polymarket-clob-edge-mcp.json",
+      "type": "application/mcp-server-card+json",
+      "identifier": "urn:air:polyedgelab.com:mcp:polymarket-clob-edge-mcp",
+      "displayName": "Polymarket CLOB Edge MCP",
+      "description": "Polymarket CLOB orderbook scanning, VWAP edge sizing, rewards safety, and NegRisk multi-outcome arbitrage checks."
+    },
+    {
+      "url": "https://polyedgelab.com/.well-known/mcp/crypto-funding-arb-mcp.json",
+      "type": "application/mcp-server-card+json",
+      "identifier": "urn:air:polyedgelab.com:mcp:crypto-funding-arb-mcp",
+      "displayName": "Crypto Funding Arb & Boros MCP",
+      "description": "Six-venue perpetual futures funding spreads, Pendle Boros fixed-rate arb, and cross-venue liquidation stress calculations."
+    },
+    {
+      "url": "https://polyedgelab.com/.well-known/mcp/defi-stable-yield-mcp.json",
+      "type": "application/mcp-server-card+json",
+      "identifier": "urn:air:polyedgelab.com:mcp:defi-stable-yield-mcp",
+      "displayName": "DeFi Stablecoin Yield & Pendle PT MCP",
+      "description": "DeFiLlama tiered stablecoin yields, Pendle v2 fixed PT markets, and risk-adjusted allocator metrics."
+    },
+    {
+      "url": "https://polyedgelab.com/.well-known/mcp/sec-edgar-filings-mcp.json",
+      "type": "application/mcp-server-card+json",
+      "identifier": "urn:air:polyedgelab.com:mcp:sec-edgar-filings-mcp",
+      "displayName": "SEC EDGAR Filings & XBRL MCP",
+      "description": "Official US SEC CIK lookup, 10-K/10-Q/8-K filings retrieval, and US GAAP XBRL financials."
+    },
+    {
+      "url": "https://polyedgelab.com/.well-known/mcp/domain-geo-dns-intel-mcp.json",
+      "type": "application/mcp-server-card+json",
+      "identifier": "urn:air:polyedgelab.com:mcp:domain-geo-dns-intel-mcp",
+      "displayName": "Domain RDAP, DNS, GEO Audit & Wayback MCP",
+      "description": "Domain RDAP expiry, Cloudflare DoH DNS records, AI/GEO readiness audits, and Wayback Machine history."
+    }
+  ]
+}

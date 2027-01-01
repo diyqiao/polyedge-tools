@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.polyedgelab/domain-geo-dns-intel-mcp",
+  "version": "1.0.0",
+  "title": "Domain RDAP, DNS, GEO Audit & Wayback MCP",
+  "description": "Domain RDAP expiry, Cloudflare DoH DNS records, AI/GEO readiness audits, and Wayback Machine history.",
+  "websiteUrl": "https://polyedgelab.com/pro-toolkit.html",
+  "repository": {
+    "url": "https://github.com/diyqiao/domain-geo-dns-intel-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=breathtaking_tourist/domain-geo-dns-intel-mcp"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?actors=breathtaking_tourist/domain-geo-dns-intel-mcp",
+        "authentication": "api_key",
+        "cost": "paid"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.polyedgelab/polymarket-clob-edge-mcp",
+  "version": "1.0.0",
+  "title": "Polymarket CLOB Edge MCP",
+  "description": "Polymarket CLOB orderbook scanning, VWAP edge sizing, rewards safety, and NegRisk multi-outcome arbitrage checks.",
+  "websiteUrl": "https://polyedgelab.com/pro-toolkit.html",
+  "repository": {
+    "url": "https://github.com/diyqiao/polymarket-clob-edge-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=breathtaking_tourist/polymarket-clob-edge-mcp"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?actors=breathtaking_tourist/polymarket-clob-edge-mcp",
+        "authentication": "api_key",
+        "cost": "paid"
+      }
+    ]
+  }
+}

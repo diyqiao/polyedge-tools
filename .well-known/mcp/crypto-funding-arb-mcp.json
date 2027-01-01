@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.polyedgelab/crypto-funding-arb-mcp",
+  "version": "1.0.0",
+  "title": "Crypto Funding Arb & Boros MCP",
+  "description": "Six-venue perpetual futures funding spreads, Pendle Boros fixed-rate arb, and cross-venue liquidation stress calculations.",
+  "websiteUrl": "https://polyedgelab.com/pro-toolkit.html",
+  "repository": {
+    "url": "https://github.com/diyqiao/crypto-funding-arb-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=breathtaking_tourist/crypto-funding-arb-mcp"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?actors=breathtaking_tourist/crypto-funding-arb-mcp",
+        "authentication": "api_key",
+        "cost": "paid"
+      }
+    ]
+  }
+}
