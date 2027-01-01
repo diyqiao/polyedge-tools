@@ -12,7 +12,14 @@
 - [Prediction Market API & Arbitrage Guide](https://polyedgelab.com/guides/polymarket-api-arb-guide.html): Documents Gamma `/events` `limit<=50` constraints, CLOB worst-to-best orderbook sorting traps, and Data API v2 `/v2/prices-history` migration.
 - [Polymarket vs Kalshi Fees Guide](https://polyedgelab.com/guides/polymarket-vs-kalshi-fees.html): Side-by-side parabolic fee math (Polymarket Maker 0% and `theta=0.01/0.05` vs Kalshi indicative `ceil(0.07 * C * p * (1 - p))`) and Polygon USDC vs USD fiat settlement.
 - [UMA Oracle Risks & Calibration Bias Guide](https://polyedgelab.com/guides/polymarket-uma-oracle-risks.html): Six UMA dispute traps, collider bias from `order=volumeNum` sorting, and unbiased 7,009-market Dec 2026 category calibration results.
-- [Pro Research Toolkit](https://polyedgelab.com/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (checkout rails currently pending activation).
+- [Pro Research Toolkit ($29)](https://polyedgelab.com/pro-toolkit.html): Optional paid Python scanner starter pack and historical calibration notebook bundle (live via Gumroad for card, Apple Pay, and PayPal, plus instant on-chain Polygon/Solana USDC; backup Creem.io and Dodo Payments rails pending verification).
+
+## Live MCP Servers (Apify Store & GitHub)
+- [Polymarket CLOB Edge MCP](https://apify.com/breathtaking_tourist/polymarket-clob-edge-mcp) ([GitHub](https://github.com/diyqiao/polymarket-clob-edge-mcp)): CLOB orderbook scanning, VWAP edge sizing, rewards safety, and NegRisk multi-outcome arb checks ($0.002-$0.004/call).
+- [Crypto Funding Arb & Boros MCP](https://apify.com/breathtaking_tourist/crypto-funding-arb-mcp) ([GitHub](https://github.com/diyqiao/crypto-funding-arb-mcp)): 6-venue perp funding spreads, Pendle Boros fixed-rate arb, and liquidation stress ($0.001-$0.005/call).
+- [DeFi Stablecoin Yield & Pendle PT MCP](https://apify.com/breathtaking_tourist/defi-stable-yield-mcp) ([GitHub](https://github.com/diyqiao/defi-stable-yield-mcp)): DeFiLlama tiered stablecoin yields, Pendle v2 fixed PT markets, and HLP risk-adjusted allocator ($0.001-$0.003/call).
+- [SEC EDGAR Filings & XBRL MCP](https://apify.com/breathtaking_tourist/sec-edgar-filings-mcp) ([GitHub](https://github.com/diyqiao/sec-edgar-filings-mcp)): Official US SEC CIK lookup, 10-K/10-Q/8-K filings, and US GAAP XBRL financials ($0.001-$0.004/call).
+- [Domain RDAP, DNS, GEO Audit & Wayback MCP](https://apify.com/breathtaking_tourist/domain-geo-dns-intel-mcp) ([GitHub](https://github.com/diyqiao/domain-geo-dns-intel-mcp)): RDAP expiry, Cloudflare DoH DNS, AI/GEO audit (`llms.txt`, `robots.txt`, JSON-LD), and Wayback history ($0.002-$0.003/call).
 
 ## Legal & Policies
 - [Terms of Service](https://polyedgelab.com/terms.html): Software scope, single-user Pro Toolkit license, and Creem.io Merchant of Record disclosure.
