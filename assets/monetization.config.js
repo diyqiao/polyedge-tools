@@ -13,7 +13,7 @@ window.POLYEDGE_MONETIZATION = {
       "label": "Buy Pro Toolkit via Card / PayPal / Apple Pay (Gumroad)",
       "priceUsd": 4.99,
       "feeSummary": "Merchant of Record checkout via Gumroad | Cards, Apple Pay & PayPal",
-      "url": "https://quantedgelab.gumroad.com/l/polyedge-pro-toolkit",
+      "url": "https://quantedgelab.gumroad.com/l/polyedge-pro-toolkit?utm_campaign=toolkitpath&utm_medium=website&utm_source=polyedgelab",
       "activated": true,
       "note": "Live Gumroad Merchant-of-Record checkout."
     },
@@ -22,7 +22,7 @@ window.POLYEDGE_MONETIZATION = {
       "productId": "bundle",
       "priceUsd": 9.90,
       "feeSummary": "PolyEdge + FundingEdge v2.0 ZIPs | Save $1.08",
-      "url": "https://quantedgelab.gumroad.com/l/quant-research-bundle",
+      "url": "https://quantedgelab.gumroad.com/l/quant-research-bundle?utm_campaign=bundlepath&utm_medium=website&utm_source=polyedgelab",
       "activated": true,
       "note": "Live Gumroad bundle checkout."
     },
