@@ -32,6 +32,25 @@
     }
   }
   </script>
+  <style id="sample-style">
+    #buy-toolkit { scroll-margin-top: 144px; }
+    #sample { margin: 16px 0; border-block: 1px solid var(--border); padding: 16px 0; scroll-margin-top: 144px; font-variant-numeric: tabular-nums; }
+    #sample .sample-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px 32px; }
+    #sample .sample-fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    #sample h2 { font-size: 16px; line-height: 24px; margin: 0 0 8px; letter-spacing: normal; }
+    #sample button { padding: 6px 0; border: 1px solid var(--border-strong); min-height: 48px; font: inherit; font-size: 14px; line-height: 20px; border-radius: 6px; color: var(--text); background: var(--bg-elev); cursor: pointer; }
+    #sample button:hover { border-color: var(--accent); }
+    #sample button[aria-pressed="true"] { color: var(--accent-hover); background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); font-weight: 700; }
+    #sample button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #sample .sample-detail, #sample .sample-note { color: var(--text-muted); font-size: 14px; line-height: 20px; margin: 8px 0 0; }
+    #sample .sample-note { max-width: 80ch; }
+    #sample output { display: block; }
+    #sample .sample-result { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+    #sample strong { font-size: 28px; line-height: 36px; letter-spacing: -0.02em; }
+    #sample .sample-math { font-size: 16px; line-height: 24px; display: block; }
+    @media (max-width: 920px) { #sample .sample-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 366px) { #sample .sample-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -54,7 +73,27 @@
     <section class="hero">
       <span class="eyebrow">Python 3.10+ · CSV files</span>
       <h1>PolyEdge Pro Research Toolkit ($4.99)</h1>
-      <p class="lead">How close were the odds? In the first sample row, 1,798 observations averaged a 53.72% implied probability. The actual win rate was 53.17%, a gap of 0.55 percentage points.</p>
+      <p class="lead">How close were the odds? Compare implied probabilities with actual outcomes in five ranges.</p>
+      <section id="sample" hidden aria-labelledby="sample-heading">
+        <div class="sample-grid">
+          <div>
+            <h2 id="sample-heading">Implied probability · 24 hours before resolution</h2>
+            <div class="sample-fields" role="group" aria-labelledby="sample-heading">
+            <button type="button" aria-pressed="false" data-first="5372" data-second="5317" data-context="1,798 observations">50–60%</button>
+            <button type="button" aria-pressed="false" data-first="6459" data-second="6010" data-context="1,030 observations · The CSV reports −4.50 pp. Rounded inputs give −4.49 pp.">60–70%</button>
+            <button type="button" aria-pressed="false" data-first="7470" data-second="7072" data-context="1,011 observations">70–80%</button>
+            <button type="button" aria-pressed="false" data-first="8231" data-second="7702" data-context="396 observations">80–85%</button>
+            <button type="button" aria-pressed="false" data-first="8744" data-second="8390" data-context="410 observations">85–90%</button>
+            </div>
+          </div>
+          <output aria-live="polite" aria-atomic="true">
+            <span class="sample-result"><strong id="sample-value"></strong> Observed minus implied</span>
+            <span class="sample-math" id="sample-math"></span>
+            <span class="sample-detail" id="sample-detail"></span>
+          </output>
+        </div>
+        <p class="sample-note">Gaps are in percentage points (pp). These five ranges cover 4,645 of 5,930 observations.</p>
+      </section>
       <div class="btn-row">
         <a class="btn btn-primary" href="#buy-toolkit">Get the toolkit ($4.99)</a>
         <a class="btn" href="assets/polyedge-sample.csv" download>Download 5 sample rows (CSV)</a>
@@ -158,5 +197,24 @@
   </footer>
   <script src="assets/monetization.config.js?v=20270102"></script>
   <script src="assets/app.js?v=20270102"></script>
+  <script id="sample-code">
+    (function () {
+      const choices = document.querySelectorAll('#sample button');
+      const display = (v) => (v / 100).toFixed(2);
+      function compare(item) {
+        const a = Number(item.dataset.first);
+        const b = Number(item.dataset.second);
+        const gap = display(b - a).replace('-', '−') + ' pp';
+        const formula = display(b) + '% − ' + display(a) + '%';
+        choices.forEach((other) => other.setAttribute('aria-pressed', String(other === item)));
+        document.getElementById('sample-value').textContent = gap;
+        document.getElementById('sample-math').textContent = formula;
+        document.getElementById('sample-detail').textContent = item.dataset.context;
+      }
+      choices.forEach((item) => item.addEventListener('click', () => compare(item)));
+      compare(choices[0]);
+      document.getElementById('sample').hidden = false;
+    })();
+  </script>
 </body>
 </html>
